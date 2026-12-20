@@ -1,5 +1,5 @@
 // Offline cache: serve from cache first, refresh in background. Firebase calls are never cached.
-const C="gc-v7";
+const C="gc-v8";
 const FILES=["./","index.html","words.json","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

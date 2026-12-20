@@ -116,38 +116,42 @@ code{background:#12141a;padding:2px 5px;border-radius:5px;font-size:12px;overflo
   <button class="who" id="whoBtn"><span class="dot" id="syncDot"></span><span id="whoName">—</span> ▾</button>
   <div class="pts">⭐ <b id="ptsTop">0</b></div>
 </header>
-<nav><button id="tabPlay" class="on">Joc</button><button id="tabMath">Mate</button><button id="tabTop">Clasament</button><button id="tabRew">Recompense</button></nav>
+<nav><button id="tabPlay" class="on" data-t="tab_play">Joc</button><button id="tabMath" data-t="tab_math">Mate</button><button id="tabTop" data-t="tab_top">Clasament</button><button id="tabRew" data-t="tab_rew">Recompense</button></nav>
 
-<main id="vLoading"><p class="note" style="text-align:center;margin-top:40px">Se încarcă dicționarele…</p></main>
+<main id="vLoading"><p class="note" style="text-align:center;margin-top:40px" data-t="loading">Se încarcă dicționarele…</p></main>
 
 <main id="vWho" class="hide">
-  <h2>Cine joacă?</h2>
+  <h2 data-t="who_title">Cine joacă?</h2>
   <div class="card" id="whoList"></div>
-  <label class="f" for="newName">Jucător nou</label>
-  <div class="frm"><input id="newName" maxlength="16" placeholder="Numele tău (ex. Victor)" autocomplete="off"><button class="btn sm" id="newNameBtn">Intră</button></div>
-  <p class="note">Numele apare în clasament. Poate avea litere, cifre și spații (2–16 caractere).</p>
+  <label class="f" for="newName" data-t="new_player">Jucător nou</label>
+  <div class="frm"><input id="newName" maxlength="16" data-tp="name_ph" placeholder="Numele tău (ex. Victor)" autocomplete="off"><button class="btn sm" id="newNameBtn" data-t="enter">Intră</button></div>
+  <label class="f" data-t="ui_lang">Limba aplicației</label>
+  <div class="chips" id="uiChips"></div>
+  <p class="note" data-t="name_note">Numele apare în clasament.</p>
 </main>
 
 <main id="vSetup" class="hide">
   <div class="daily" id="dailyBox"></div>
-  <h2>Joc liber · limba cuvântului</h2>
+  <h2 data-t="free_lang">Joc liber · limba cuvântului</h2>
   <div class="chips" id="langChips"></div>
-  <h2>Număr de litere</h2>
+  <h2 data-t="n_letters">Număr de litere</h2>
   <div class="chips" id="lenChips"></div>
   <p class="note" id="setupInfo"></p>
-  <button class="btn" id="startBtn">Începe jocul</button>
-  <button class="btn sec hide" id="resumeBtn">Continuă jocul început</button>
-  <h2>Azi</h2>
+  <button class="btn" id="startBtn" data-t="start_game">Începe jocul</button>
+  <button class="btn sec hide" id="resumeBtn" data-t="resume">Continuă jocul început</button>
+  <h2 data-t="today">Azi</h2>
   <div class="card" style="margin-bottom:0"><div class="note" id="capInfo"></div><div class="prog"><i id="capBar"></i></div></div>
-  <h2>Statisticile tale</h2>
+  <h2 data-t="your_stats">Statisticile tale</h2>
   <div class="stats" id="stats"></div>
-  <h2>Cum se joacă</h2>
-  <p class="note">Ghicește cuvântul secret. <b style="color:var(--green)">Verde</b> = litera e la locul ei, <b style="color:var(--yellow)">galben</b> = litera e în cuvânt, dar în alt loc, <b style="color:#aaa">gri</b> = nu apare. Ai atâtea încercări câte litere are cuvântul, plus una. Diacriticele nu contează. Un indiciu îți arată o literă la locul ei, contra puncte (maxim 2 pe joc).</p>
+  <h2 data-t="ui_lang">Limba aplicației</h2>
+  <div class="chips" id="uiChips2"></div>
+  <h2 data-t="how_to">Cum se joacă</h2>
+  <p class="note" id="howTo"></p>
 </main>
 
 <main id="vGame" class="hide">
-  <div class="ghead"><span id="gInfo"></span><button class="btn sec sm" id="quitBtn">✕ Renunț</button></div>
-  <div class="legend"><span><i style="background:var(--green)"></i>locul corect</span><span><i style="background:var(--yellow)"></i>alt loc</span><span><i style="background:var(--gray)"></i>nu există</span></div>
+  <div class="ghead"><span id="gInfo"></span><button class="btn sec sm" id="quitBtn" data-t="quit">✕ Renunț</button></div>
+  <div class="legend"><span><i style="background:var(--green)"></i><span data-t="lg_right">locul corect</span></span><span><i style="background:var(--yellow)"></i><span data-t="lg_other">alt loc</span></span><span><i style="background:var(--gray)"></i><span data-t="lg_none">nu există</span></span></div>
   <div class="hints" id="hints"></div>
   <div class="grid" id="grid"></div>
   <div id="resultBox"></div>
@@ -156,13 +160,13 @@ code{background:#12141a;padding:2px 5px;border-radius:5px;font-size:12px;overflo
 </main>
 
 <main id="vMath" class="hide">
-  <h2>📚 Matematică Year 5</h2>
-  <p class="note" style="margin-top:0">Întrebări în engleză, ca la școală. Nivelul urcă singur după 5 răspunsuri corecte la rând (4 niveluri pe temă). Greșelile revin în sesiunile următoare.</p>
-  <h2>Mod de joc</h2>
+  <h2 data-t="math_title">📚 Matematică Year 5</h2>
+  <p class="note" style="margin-top:0" id="mathIntro"></p>
+  <h2 data-t="mode">Mod de joc</h2>
   <div class="chips" id="qMode"></div>
-  <h2>Număr de întrebări</h2>
+  <h2 data-t="n_questions">Număr de întrebări</h2>
   <div class="chips" id="qN"></div>
-  <h2>Alege tema și începe</h2>
+  <h2 data-t="pick_topic">Alege tema și începe</h2>
   <div id="topicList"></div>
   <p class="note" id="mathCap"></p>
 </main>
@@ -189,46 +193,47 @@ code{background:#12141a;padding:2px 5px;border-radius:5px;font-size:12px;overflo
 
 <main id="vRew" class="hide">
   <div class="card" style="text-align:center">
-    <div class="note">Soldul lui <span id="rewName"></span></div>
+    <div class="note"><span data-t="balance_of">Soldul lui</span> <span id="rewName"></span></div>
     <div style="font-size:34px;font-weight:800;color:var(--yellow)">⭐ <span id="ptsBig">0</span></div>
   </div>
-  <h2>⏱️ Timp suplimentar de ecran</h2>
+  <h2 data-t="screen_time">⏱️ Timp suplimentar de ecran</h2>
   <div class="card"><p class="note" id="rateInfo" style="margin-top:0"></p><div class="chips" id="timeChips"></div></div>
-  <h2>🎁 Cadouri</h2>
+  <h2 data-t="gifts">🎁 Cadouri</h2>
   <div class="card" id="giftList"></div>
-  <h2>📜 Cererile tale</h2>
+  <h2 data-t="your_reqs">📜 Cererile tale</h2>
   <div class="card" id="history"></div>
-  <button class="btn sec" id="parentBtn">🔒 Zona părintelui</button>
+  <button class="btn sec" id="parentBtn" data-t="parent_zone">🔒 Zona părintelui</button>
 </main>
 
 <main id="vParent" class="hide">
-  <button class="btn sec sm" id="parentBack" style="align-self:flex-start">← Înapoi</button>
-  <h2>Cereri de aprobat</h2>
+  <button class="btn sec sm" id="parentBack" style="align-self:flex-start" data-t="back">← Înapoi</button>
+  <h2 data-t="pending_t">Cereri de aprobat</h2>
   <div class="card" id="pending"></div>
-  <h2>Reguli</h2>
+  <h2 data-t="rules">Reguli</h2>
   <div class="card">
-    <label class="f" for="rateIn">Puncte pentru 1 minut de ecran</label><input id="rateIn" type="number" min="1" inputmode="numeric">
-    <label class="f" for="capIn">Maxim puncte câștigate pe zi (per jucător)</label><input id="capIn" type="number" min="0" inputmode="numeric">
-    <label class="f" for="hintIn">Cost indiciu (puncte)</label><input id="hintIn" type="number" min="0" inputmode="numeric">
-    <button class="btn sm" id="rulesSave" style="margin-top:10px">Salvează regulile</button>
+    <label class="f" for="rateIn" data-t="rate_l">Puncte pentru 1 minut de ecran</label><input id="rateIn" type="number" min="1" inputmode="numeric">
+    <label class="f" for="capIn" data-t="cap_l">Maxim</label><input id="capIn" type="number" min="0" inputmode="numeric">
+    <label class="f" for="hintIn" data-t="hint_l">Cost indiciu (puncte)</label><input id="hintIn" type="number" min="0" inputmode="numeric">
+    <label class="f" for="hardIn" data-t="hard_l">Matematică: % corecte la primele 60% din întrebări pentru a debloca nivelul greu</label><input id="hardIn" type="number" min="0" max="100" inputmode="numeric">
+    <button class="btn sm" id="rulesSave" style="margin-top:10px" data-t="save_rules">Salvează regulile</button>
   </div>
-  <h2>Catalog cadouri</h2>
+  <h2 data-t="gift_cat">Catalog cadouri</h2>
   <div class="card">
     <div id="giftEdit"></div>
-    <div class="frm"><input id="gName" placeholder="Cadou nou (ex. Pizza)"><input id="gCost" type="number" placeholder="Puncte" inputmode="numeric" style="max-width:90px"></div>
-    <button class="btn sm" id="gAdd" style="margin-top:8px">+ Adaugă cadou</button>
+    <div class="frm"><input id="gName" data-tp="gift_ph" placeholder="Cadou nou (ex. Pizza)"><input id="gCost" type="number" data-tp="pts_ph" placeholder="Puncte" inputmode="numeric" style="max-width:90px"></div>
+    <button class="btn sm" id="gAdd" style="margin-top:8px" data-t="add_gift">+ Adaugă cadou</button>
   </div>
-  <h2>Ajustare puncte</h2>
+  <h2 data-t="adjust">Ajustare puncte</h2>
   <div class="card">
     <select id="adjWho"></select>
-    <div class="frm"><input id="adjIn" type="number" placeholder="ex. 50 sau -20" inputmode="numeric"><button class="btn sm" id="adjBtn">Aplică</button></div>
+    <div class="frm"><input id="adjIn" type="number" data-tp="adj_ph" placeholder="ex. 50 sau -20" inputmode="numeric"><button class="btn sm" id="adjBtn" data-t="apply">Aplică</button></div>
   </div>
-  <h2>Progres matematică</h2>
+  <h2 data-t="math_prog">Progres matematică</h2>
   <div class="card" id="mathReport"></div>
-  <h2>Sincronizare între telefoane</h2>
+  <h2 data-t="sync_t">Sincronizare între telefoane</h2>
   <div class="card" id="syncCard"></div>
-  <h2>PIN părinte</h2>
-  <div class="card"><div class="frm"><input id="pinNew" type="password" inputmode="numeric" maxlength="6" placeholder="PIN nou (4–6 cifre)"><button class="btn sm" id="pinSave">Schimbă</button></div></div>
+  <h2 data-t="pin_t">PIN părinte</h2>
+  <div class="card"><div class="frm"><input id="pinNew" type="password" inputmode="numeric" maxlength="6" data-tp="pin_new_ph" placeholder="PIN nou (4–6 cifre)"><button class="btn sm" id="pinSave" data-t="change">Schimbă</button></div></div>
 </main>
 
 <div class="toast" id="toast"></div>
@@ -240,8 +245,17 @@ let WORDS=null;
 const LANGS={en:{name:"English",flag:"🇬🇧"},fr:{name:"Français",flag:"🇫🇷"},ro:{name:"Română",flag:"🇷🇴"}};
 const LENS=[4,5,6,7,8], DAILY_LEN=5, MAX_HINTS=2;
 const KB={en:["qwertyuiop","asdfghjkl","zxcvbnm"],ro:["qwertyuiop","asdfghjkl","zxcvbnm"],fr:["azertyuiop","qsdfghjklm","wxcvbn"]};
-const DEF_SETTINGS={rate:10,cap:200,hint:15,pin:null,gifts:{g1:{name:"Desert la alegere",cost:500},g2:{name:"Ieșire la film",cost:3000},g3:{name:"Joc nou / DLC",cost:8000}}};
+const DEF_SETTINGS={v:2,rate:50,cap:1500,hint:40,hardPct:80,pin:null,gifts:{g1:{name:"Desert la alegere",cost:1500},g2:{name:"Ieșire la film",cost:7500},g3:{name:"Joc nou / DLC",cost:20000}}};
 
+const I18N={"title": {"ro": "Ghicește Cuvântul", "en": "Guess the Word", "fr": "Devine le Mot"}, "tab_play": {"ro": "Joc", "en": "Words", "fr": "Mots"}, "tab_math": {"ro": "Mate", "en": "Maths", "fr": "Maths"}, "tab_top": {"ro": "Clasament", "en": "Leaderboard", "fr": "Classement"}, "tab_rew": {"ro": "Recompense", "en": "Rewards", "fr": "Récompenses"}, "loading": {"ro": "Se încarcă dicționarele…", "en": "Loading the dictionaries…", "fr": "Chargement des dictionnaires…"}, "load_fail": {"ro": "Nu am putut încărca dicționarele ({0}). Deschide aplicația o dată cu internet.", "en": "Could not load the dictionaries ({0}). Open the app once with internet.", "fr": "Impossible de charger les dictionnaires ({0}). Ouvre l’appli une fois avec internet."}, "who_title": {"ro": "Cine joacă?", "en": "Who is playing?", "fr": "Qui joue ?"}, "new_player": {"ro": "Jucător nou", "en": "New player", "fr": "Nouveau joueur"}, "name_ph": {"ro": "Numele tău (ex. Victor)", "en": "Your name (e.g. Victor)", "fr": "Ton prénom (ex. Victor)"}, "enter": {"ro": "Intră", "en": "Start", "fr": "Entrer"}, "ui_lang": {"ro": "Limba aplicației", "en": "App language", "fr": "Langue de l’appli"}, "name_note": {"ro": "Numele apare în clasament. Poate avea litere, cifre și spații (2–16 caractere).", "en": "Your name is shown on the leaderboard. Letters, numbers and spaces (2–16 characters).", "fr": "Ton prénom apparaît dans le classement. Lettres, chiffres et espaces (2 à 16 caractères)."}, "no_players": {"ro": "Niciun jucător încă. Scrie-ți numele mai jos.", "en": "No players yet. Type your name below.", "fr": "Aucun joueur pour l’instant. Écris ton prénom ci-dessous."}, "play_me": {"ro": "Joc eu", "en": "That's me", "fr": "C’est moi"}, "choose_player": {"ro": "Alege jucătorul", "en": "Choose player", "fr": "Choisis le joueur"}, "name_short": {"ro": "Numele trebuie să aibă cel puțin 2 caractere", "en": "The name needs at least 2 characters", "fr": "Le prénom doit avoir au moins 2 caractères"}, "name_exists": {"ro": "Numele există deja. Apasă „{0}” lângă el.", "en": "This name already exists. Tap “{0}” next to it.", "fr": "Ce prénom existe déjà. Appuie sur « {0} » à côté."}, "free_lang": {"ro": "Joc liber · limba cuvântului", "en": "Free game · word language", "fr": "Partie libre · langue du mot"}, "n_letters": {"ro": "Număr de litere", "en": "Number of letters", "fr": "Nombre de lettres"}, "tries_n": {"ro": "{0} încercări", "en": "{0} tries", "fr": "{0} essais"}, "start_game": {"ro": "Începe jocul", "en": "Start game", "fr": "Commencer"}, "resume": {"ro": "Continuă jocul început", "en": "Continue current game", "fr": "Reprendre la partie"}, "today": {"ro": "Azi", "en": "Today", "fr": "Aujourd’hui"}, "your_stats": {"ro": "Statisticile tale", "en": "Your stats", "fr": "Tes statistiques"}, "how_to": {"ro": "Cum se joacă", "en": "How to play", "fr": "Comment jouer"}, "how_html": {"ro": "Ghicește cuvântul secret. <b style=\"color:var(--green)\">Verde<\/b> = litera e la locul ei, <b style=\"color:var(--yellow)\">galben<\/b> = litera e în cuvânt, dar în alt loc, <b style=\"color:#aaa\">gri<\/b> = nu apare. Ai atâtea încercări câte litere are cuvântul, plus una. Diacriticele nu contează. Poți scrie în orice căsuță: atinge-o mai întâi. Un indiciu îți arată o literă la locul ei, contra puncte (maxim 2 pe joc).", "en": "Guess the secret word. <b style=\"color:var(--green)\">Green<\/b> = the letter is in the right place, <b style=\"color:var(--yellow)\">yellow<\/b> = the letter is in the word but in another place, <b style=\"color:#aaa\">grey<\/b> = not in the word. You get as many tries as the word has letters, plus one. Accents don’t matter. You can type in any box: tap it first. A hint shows one letter in its place, for points (2 per game at most).", "fr": "Devine le mot secret. <b style=\"color:var(--green)\">Vert<\/b> = la lettre est à la bonne place, <b style=\"color:var(--yellow)\">jaune<\/b> = la lettre est dans le mot mais ailleurs, <b style=\"color:#aaa\">gris<\/b> = absente. Tu as autant d’essais que de lettres, plus un. Les accents ne comptent pas. Tu peux écrire dans n’importe quelle case : touche-la d’abord. Un indice montre une lettre à sa place, contre des points (2 par partie au maximum)."}, "games": {"ro": "jocuri", "en": "games", "fr": "parties"}, "won_pct": {"ro": "câștigate", "en": "won", "fr": "gagnées"}, "streak": {"ro": "serie", "en": "streak", "fr": "série"}, "record": {"ro": "record", "en": "best", "fr": "record"}, "daily_title": {"ro": "🌟 Cuvântul zilei · {0}", "en": "🌟 Word of the day · {0}", "fr": "🌟 Mot du jour · {0}"}, "daily_note": {"ro": "Același cuvânt de {0} litere pentru toată familia. O singură încercare pe zi pentru fiecare limbă, +50% puncte.", "en": "The same {0}-letter word for the whole family. One go per day for each language, +50% points.", "fr": "Le même mot de {0} lettres pour toute la famille. Une partie par jour et par langue, +50 % de points."}, "daily_won": {"ro": "✅ Ghicit din {0} încercări{1} · +{2} ⭐", "en": "✅ Guessed in {0} tries{1} · +{2} ⭐", "fr": "✅ Trouvé en {0} essais{1} · +{2} ⭐"}, "n_hints": {"ro": " ({0} indicii)", "en": " ({0} hints)", "fr": " ({0} indices)"}, "daily_lost": {"ro": "❌ Nu l-ai ghicit azi", "en": "❌ Not guessed today", "fr": "❌ Pas trouvé aujourd’hui"}, "daily_again": {"ro": "Revino mâine sau încearcă altă limbă.", "en": "Come back tomorrow or try another language.", "fr": "Reviens demain ou essaie une autre langue."}, "daily_play": {"ro": "Joacă cuvântul zilei", "en": "Play the word of the day", "fr": "Jouer le mot du jour"}, "setup_info": {"ro": "{0} cuvinte posibile. Din prima: {1} puncte, din ultima: {2}.", "en": "{0} possible words. First try: {1} points, last try: {2}.", "fr": "{0} mots possibles. Du premier coup : {1} points, au dernier essai : {2}."}, "cap_reached": {"ro": "Ai atins limita de azi: {0} ⭐ pentru recompense. Jocurile dau în continuare puncte pentru clasament.", "en": "You reached today’s limit: {0} ⭐ for rewards. Games still give leaderboard points.", "fr": "Limite du jour atteinte : {0} ⭐ pour les récompenses. Les parties donnent encore des points pour le classement."}, "cap_today": {"ro": "Azi: {0} din maximum {1} ⭐ pentru recompense. Punctele pentru clasament nu au limită.", "en": "Today: {0} of max {1} ⭐ for rewards. Leaderboard points have no limit.", "fr": "Aujourd’hui : {0} sur {1} ⭐ max pour les récompenses. Les points du classement n’ont pas de limite."}, "daily_done": {"ro": "Ai jucat deja cuvântul zilei în limba asta", "en": "You already played today’s word in this language", "fr": "Tu as déjà joué le mot du jour dans cette langue"}, "quit": {"ro": "✕ Renunț", "en": "✕ Give up", "fr": "✕ Abandonner"}, "lg_right": {"ro": "locul corect", "en": "right place", "fr": "bonne place"}, "lg_other": {"ro": "alt loc", "en": "other place", "fr": "autre place"}, "lg_none": {"ro": "nu există", "en": "not in word", "fr": "absente"}, "try_n": {"ro": "Încercarea {0}/{1}", "en": "Try {0}/{1}", "fr": "Essai {0}/{1}"}, "daily_short": {"ro": "🌟 Cuvântul zilei · ", "en": "🌟 Word of the day · ", "fr": "🌟 Mot du jour · "}, "letters_n": {"ro": "{0} litere", "en": "{0} letters", "fr": "{0} lettres"}, "enter_word": {"ro": "Introdu cuvântul", "en": "Type the word", "fr": "Écris le mot"}, "enter_new": {"ro": "Introdu un nou cuvânt", "en": "Type a new word", "fr": "Écris un nouveau mot"}, "hint_pos": {"ro": "💡 Poziția {0}: {1}", "en": "💡 Position {0}: {1}", "fr": "💡 Position {0} : {1}"}, "no_hints": {"ro": "💡 Fără indicii rămase", "en": "💡 No hints left", "fr": "💡 Plus d’indices"}, "hint_btn": {"ro": "💡 Indiciu ({0} ⭐) · {1} rămase", "en": "💡 Hint ({0} ⭐) · {1} left", "fr": "💡 Indice ({0} ⭐) · {1} restants"}, "fill_all": {"ro": "Completează toate cele {0} căsuțe", "en": "Fill in all {0} boxes", "fr": "Remplis les {0} cases"}, "not_word": {"ro": "Nu e un cuvânt din dicționar", "en": "Not a word in the dictionary", "fr": "Ce mot n’est pas dans le dictionnaire"}, "hint_need": {"ro": "Îți trebuie {0} ⭐ pentru un indiciu", "en": "You need {0} ⭐ for a hint", "fr": "Il te faut {0} ⭐ pour un indice"}, "hint_known": {"ro": "Știi deja toate pozițiile verzi!", "en": "You already know all the green positions!", "fr": "Tu connais déjà toutes les cases vertes !"}, "hint_confirm": {"ro": "Plătești {0} ⭐ pentru o literă la locul ei?", "en": "Pay {0} ⭐ for one letter in its place?", "fr": "Payer {0} ⭐ pour une lettre à sa place ?"}, "cap_box": {"ro": "⭐ +{0} pentru recompense<br><span>Ai atins limita de azi ({1} ⭐ pentru timp de ecran și cadouri). Punctele intră în continuare în clasament.<\/span>", "en": "⭐ +{0} for rewards<br><span>You reached today’s limit ({1} ⭐ for screen time and gifts). Points still count on the leaderboard.<\/span>", "fr": "⭐ +{0} pour les récompenses<br><span>Limite du jour atteinte ({1} ⭐ pour le temps d’écran et les cadeaux). Les points comptent toujours pour le classement.<\/span>"}, "pts_base": {"ro": "{0} de bază", "en": "{0} base", "fr": "{0} de base"}, "pts_daily": {"ro": " + {0} cuvântul zilei", "en": " + {0} word of the day", "fr": " + {0} mot du jour"}, "pts_streak": {"ro": " + {0} serie", "en": " + {0} streak", "fr": " + {0} série"}, "won_in": {"ro": "🎉 Bravo! Ghicit din {0}", "en": "🎉 Well done! Guessed in {0}", "fr": "🎉 Bravo ! Trouvé en {0}"}, "try1": {"ro": "o încercare", "en": "one try", "fr": "un essai"}, "tries": {"ro": "{0} încercări", "en": "{0} tries", "fr": "{0} essais"}, "points_n": {"ro": "+{0} puncte", "en": "+{0} points", "fr": "+{0} points"}, "lost": {"ro": "😕 Nu de data asta. Cuvântul era:", "en": "😕 Not this time. The word was:", "fr": "😕 Pas cette fois. Le mot était :"}, "lost_note": {"ro": "0 puncte · seria a fost resetată", "en": "0 points · streak reset", "fr": "0 point · série remise à zéro"}, "free_game": {"ro": "Joc liber", "en": "Free game", "fr": "Partie libre"}, "new_game": {"ro": "Joc nou", "en": "New game", "fr": "Nouvelle partie"}, "menu": {"ro": "Meniu", "en": "Menu", "fr": "Menu"}, "see_day_top": {"ro": "Vezi clasamentul zilei", "en": "See today’s leaderboard", "fr": "Voir le classement du jour"}, "quit_daily": {"ro": "Renunți la cuvântul zilei? Nu-l mai poți juca azi în limba asta.", "en": "Give up the word of the day? You can’t play it again today in this language.", "fr": "Abandonner le mot du jour ? Tu ne pourras plus le jouer aujourd’hui dans cette langue."}, "quit_game": {"ro": "Renunți? Jocul se numără ca pierdut.", "en": "Give up? The game counts as lost.", "fr": "Abandonner ? La partie compte comme perdue."}, "top_day": {"ro": "🌟 Azi", "en": "🌟 Today", "fr": "🌟 Aujourd’hui"}, "top_total": {"ro": "⭐ Total", "en": "⭐ Total", "fr": "⭐ Total"}, "top_streak": {"ro": "🔥 Serie", "en": "🔥 Streak", "fr": "🔥 Série"}, "n_tries_short": {"ro": "{0} încercări", "en": "{0} tries", "fr": "{0} essais"}, "hints_short": {"ro": " · {0} indicii", "en": " · {0} hints", "fr": " · {0} indices"}, "not_guessed": {"ro": "nu a ghicit", "en": "not guessed", "fr": "pas trouvé"}, "nobody_today": {"ro": "Nimeni n-a jucat încă azi.", "en": "Nobody has played yet today.", "fr": "Personne n’a encore joué aujourd’hui."}, "won_of": {"ro": "{0} câștigate din {1}", "en": "{0} won of {1}", "fr": "{0} gagnées sur {1}"}, "no_player": {"ro": "Niciun jucător.", "en": "No players.", "fr": "Aucun joueur."}, "top_total_note": {"ro": "Total = puncte câștigate de la început (cele cheltuite pe recompense nu scad clasamentul). ", "en": "Total = all points ever won (points spent on rewards don’t lower your rank). ", "fr": "Total = tous les points gagnés (les points dépensés ne font pas baisser le classement). "}, "top_sync": {"ro": "Clasamentul se actualizează automat între telefoane.", "en": "The leaderboard updates automatically between phones.", "fr": "Le classement se met à jour automatiquement entre les téléphones."}, "top_nosync": {"ro": "Fără sincronizare, clasamentul arată doar jucătorii de pe acest telefon. Părintele o poate activa din Zona părintelui.", "en": "Without sync, the leaderboard only shows players on this phone. A parent can turn it on in the Parent zone.", "fr": "Sans synchronisation, le classement ne montre que les joueurs de ce téléphone. Un parent peut l’activer dans l’Espace parent."}, "need_more": {"ro": "Îți mai trebuie {0} ⭐", "en": "You need {0} more ⭐", "fr": "Il te manque {0} ⭐"}, "redeem_q": {"ro": "Schimbi {0} ⭐ pe: {1}?", "en": "Swap {0} ⭐ for: {1}?", "fr": "Échanger {0} ⭐ contre : {1} ?"}, "req_sent": {"ro": "Cerere trimisă! Un părinte o va aproba ✅", "en": "Request sent! A parent will approve it ✅", "fr": "Demande envoyée ! Un parent va la valider ✅"}, "balance_of": {"ro": "Soldul lui", "en": "Balance for", "fr": "Solde de"}, "screen_time": {"ro": "⏱️ Timp suplimentar de ecran", "en": "⏱️ Extra screen time", "fr": "⏱️ Temps d’écran en plus"}, "gifts": {"ro": "🎁 Cadouri", "en": "🎁 Gifts", "fr": "🎁 Cadeaux"}, "your_reqs": {"ro": "📜 Cererile tale", "en": "📜 Your requests", "fr": "📜 Tes demandes"}, "parent_zone": {"ro": "🔒 Zona părintelui", "en": "🔒 Parent zone", "fr": "🔒 Espace parent"}, "rate_info": {"ro": "1 minut = {0} puncte. Alege câte minute vrei:", "en": "1 minute = {0} points. Choose how many minutes:", "fr": "1 minute = {0} points. Choisis le nombre de minutes :"}, "min_screen": {"ro": "{0} minute de ecran", "en": "{0} minutes of screen time", "fr": "{0} minutes d’écran"}, "still_need": {"ro": " · îți mai trebuie {0}", "en": " · {0} more needed", "fr": " · il manque {0}"}, "take_it": {"ro": "Ia-l", "en": "Get it", "fr": "Je le prends"}, "no_gifts": {"ro": "Niciun cadou în catalog.", "en": "No gifts in the list.", "fr": "Aucun cadeau dans la liste."}, "granted": {"ro": "acordat", "en": "given", "fr": "accordé"}, "waiting": {"ro": "așteaptă", "en": "waiting", "fr": "en attente"}, "nothing_yet": {"ro": "Încă nimic. Joacă și strânge puncte!", "en": "Nothing yet. Play and collect points!", "fr": "Rien pour l’instant. Joue et gagne des points !"}, "no": {"ro": "Nu", "en": "No", "fr": "Non"}, "yes": {"ro": "Da", "en": "Yes", "fr": "Oui"}, "cancel": {"ro": "Anulează", "en": "Cancel", "fr": "Annuler"}, "pin_set": {"ro": "Setează un PIN de părinte (4–6 cifre). Va fi același pe toate telefoanele sincronizate.", "en": "Set a parent PIN (4–6 digits). It will be the same on all synced phones.", "fr": "Choisis un code parent (4 à 6 chiffres). Il sera le même sur tous les téléphones synchronisés."}, "pin_ask": {"ro": "PIN-ul de părinte:", "en": "Parent PIN:", "fr": "Code parent :"}, "pin_digits": {"ro": "PIN-ul trebuie să aibă 4–6 cifre", "en": "The PIN must have 4–6 digits", "fr": "Le code doit avoir 4 à 6 chiffres"}, "pin_wrong": {"ro": "PIN greșit", "en": "Wrong PIN", "fr": "Code incorrect"}, "back": {"ro": "← Înapoi", "en": "← Back", "fr": "← Retour"}, "pending_t": {"ro": "Cereri de aprobat", "en": "Requests to approve", "fr": "Demandes à valider"}, "rules": {"ro": "Reguli", "en": "Rules", "fr": "Règles"}, "rate_l": {"ro": "Puncte pentru 1 minut de ecran", "en": "Points for 1 minute of screen time", "fr": "Points pour 1 minute d’écran"}, "cap_l": {"ro": "Maxim ⭐ pentru recompense pe zi (per jucător)", "en": "Max ⭐ for rewards per day (per player)", "fr": "Maximum de ⭐ pour les récompenses par jour (par joueur)"}, "hint_l": {"ro": "Cost indiciu (puncte)", "en": "Hint cost (points)", "fr": "Prix d’un indice (points)"}, "hard_l": {"ro": "Matematică: % corecte la primele 60% din întrebări pentru a debloca nivelul greu", "en": "Maths: % correct in the first 60% of questions to unlock the hard level", "fr": "Maths : % de bonnes réponses dans les premiers 60 % des questions pour débloquer le niveau difficile"}, "save_rules": {"ro": "Salvează regulile", "en": "Save rules", "fr": "Enregistrer"}, "gift_cat": {"ro": "Catalog cadouri", "en": "Gift list", "fr": "Liste de cadeaux"}, "gift_ph": {"ro": "Cadou nou (ex. Pizza)", "en": "New gift (e.g. Pizza)", "fr": "Nouveau cadeau (ex. Pizza)"}, "pts_ph": {"ro": "Puncte", "en": "Points", "fr": "Points"}, "add_gift": {"ro": "+ Adaugă cadou", "en": "+ Add gift", "fr": "+ Ajouter un cadeau"}, "adjust": {"ro": "Ajustare puncte", "en": "Adjust points", "fr": "Ajuster les points"}, "adj_ph": {"ro": "ex. 50 sau -20", "en": "e.g. 50 or -20", "fr": "ex. 50 ou -20"}, "apply": {"ro": "Aplică", "en": "Apply", "fr": "Appliquer"}, "math_prog": {"ro": "Progres matematică", "en": "Maths progress", "fr": "Progrès en maths"}, "sync_t": {"ro": "Sincronizare între telefoane", "en": "Sync between phones", "fr": "Synchronisation entre téléphones"}, "pin_t": {"ro": "PIN părinte", "en": "Parent PIN", "fr": "Code parent"}, "pin_new_ph": {"ro": "PIN nou (4–6 cifre)", "en": "New PIN (4–6 digits)", "fr": "Nouveau code (4 à 6 chiffres)"}, "change": {"ro": "Schimbă", "en": "Change", "fr": "Changer"}, "delete": {"ro": "Șterge", "en": "Delete", "fr": "Supprimer"}, "empty_cat": {"ro": "Catalog gol.", "en": "The list is empty.", "fr": "Liste vide."}, "refuse": {"ro": "Refuz", "en": "Refuse", "fr": "Refuser"}, "grant": {"ro": "Acordat", "en": "Given", "fr": "Accordé"}, "no_pending": {"ro": "Nicio cerere în așteptare.", "en": "No requests waiting.", "fr": "Aucune demande en attente."}, "returned": {"ro": "{0} ⭐ returnate lui {1}", "en": "{0} ⭐ returned to {1}", "fr": "{0} ⭐ rendues à {1}"}, "starts_adv": {"ro": "pornește avansat", "en": "starts advanced", "fr": "commence avancé"}, "starts_norm": {"ro": "pornește normal", "en": "starts normal", "fr": "commence normal"}, "answers_n": {"ro": "{0} răspunsuri", "en": "{0} answers", "fr": "{0} réponses"}, "no_training": {"ro": "Încă nu a făcut antrenament.", "en": "No training yet.", "fr": "Pas encore d’entraînement."}, "bad_values": {"ro": "Valori invalide", "en": "Invalid values", "fr": "Valeurs invalides"}, "rules_saved": {"ro": "Reguli salvate", "en": "Rules saved", "fr": "Règles enregistrées"}, "gift_fill": {"ro": "Completează numele și punctele", "en": "Fill in the name and points", "fr": "Indique le nom et les points"}, "digits46": {"ro": "4–6 cifre", "en": "4–6 digits", "fr": "4 à 6 chiffres"}, "pin_changed": {"ro": "PIN schimbat", "en": "PIN changed", "fr": "Code changé"}, "sync_state": {"ro": "Stare:", "en": "Status:", "fr": "État :"}, "synced": {"ro": "🟢 sincronizat", "en": "🟢 synced", "fr": "🟢 synchronisé"}, "offline": {"ro": "🔴 fără conexiune (modificările se trimit când revine internetul)", "en": "🔴 offline (changes are sent when the internet is back)", "fr": "🔴 hors ligne (les changements partiront au retour d’internet)"}, "queued": {"ro": " · {0} modificări în așteptare", "en": " · {0} changes waiting", "fr": " · {0} changements en attente"}, "invite_note": {"ro": "Pe alt telefon, deschide acest link de invitație (îl poți trimite pe WhatsApp):", "en": "On another phone, open this invite link (you can send it by WhatsApp):", "fr": "Sur un autre téléphone, ouvre ce lien d’invitation (tu peux l’envoyer par WhatsApp) :"}, "copy_link": {"ro": "Copiază linkul", "en": "Copy link", "fr": "Copier le lien"}, "sync_now": {"ro": "Sincronizează acum", "en": "Sync now", "fr": "Synchroniser"}, "disconnect": {"ro": "Deconectează acest telefon", "en": "Disconnect this phone", "fr": "Déconnecter ce téléphone"}, "copied": {"ro": "Link copiat", "en": "Link copied", "fr": "Lien copié"}, "copy_manual": {"ro": "Selectat. Copiază-l manual.", "en": "Selected. Copy it by hand.", "fr": "Sélectionné. Copie-le à la main."}, "disc_q": {"ro": "Deconectezi? Telefonul păstrează o copie locală a datelor, dar nu se mai sincronizează.", "en": "Disconnect? The phone keeps a local copy of the data but stops syncing.", "fr": "Déconnecter ? Le téléphone garde une copie locale mais ne se synchronise plus."}, "sync_help": {"ro": "Pune aici adresa bazei de date Firebase (o creezi o singură dată, vezi ghidul). Apoi apeși „Conectează” și trimiți linkul de invitație pe celelalte telefoane.", "en": "Put the Firebase database address here (you create it once, see the guide). Then tap “Connect” and send the invite link to the other phones.", "fr": "Colle ici l’adresse de la base Firebase (à créer une seule fois, voir le guide). Appuie ensuite sur « Connecter » et envoie le lien d’invitation aux autres téléphones."}, "fb_addr": {"ro": "Adresa Firebase Realtime Database", "en": "Firebase Realtime Database address", "fr": "Adresse Firebase Realtime Database"}, "fam_code": {"ro": "Cod de familie (secret, generat automat)", "en": "Family code (secret, made automatically)", "fr": "Code famille (secret, créé automatiquement)"}, "connect": {"ro": "Conectează", "en": "Connect", "fr": "Connecter"}, "fb_bad": {"ro": "Adresa Firebase nu pare corectă", "en": "The Firebase address does not look right", "fr": "L’adresse Firebase ne semble pas correcte"}, "fam_bad": {"ro": "Codul de familie e invalid", "en": "The family code is not valid", "fr": "Le code famille n’est pas valide"}, "connected": {"ro": "Conectat ✅", "en": "Connected ✅", "fr": "Connecté ✅"}, "conn_fail": {"ro": "Nu m-am putut conecta: {0}", "en": "Could not connect: {0}", "fr": "Connexion impossible : {0}"}, "math_title": {"ro": "📚 Matematică Year 5", "en": "📚 Year 5 Maths", "fr": "📚 Maths Year 5"}, "math_intro": {"ro": "Întrebări în engleză, ca la școală. Fiecare sesiune pornește ușor (primele 20% din întrebări), continuă mediu (următoarele 40%), iar ultimele 40% sunt grele doar dacă ai răspuns corect la cel puțin {0}% din primele 60%. Dacă ești foarte bun la nivelul greu, data viitoare pornești mai sus. Greșelile revin în sesiunile următoare.", "en": "Questions in English, like at school. Each session starts easy (first 20% of questions), goes on medium (next 40%), and the last 40% are hard only if you got at least {0}% of the first 60% right. If you do very well at the hard level, next time you start higher. Mistakes come back in later sessions.", "fr": "Questions en anglais, comme à l’école. Chaque session commence facile (premiers 20 % des questions), continue en moyen (40 % suivants), et les derniers 40 % sont difficiles seulement si tu as eu au moins {0} % de bonnes réponses aux premiers 60 %. Si tu réussis très bien le niveau difficile, la prochaine fois tu commences plus haut. Les erreurs reviennent dans les sessions suivantes."}, "mode": {"ro": "Mod de joc", "en": "Game mode", "fr": "Mode de jeu"}, "n_questions": {"ro": "Număr de întrebări", "en": "Number of questions", "fr": "Nombre de questions"}, "pick_topic": {"ro": "Alege tema și începe", "en": "Choose a topic to start", "fr": "Choisis un thème pour commencer"}, "timed": {"ro": "⏱ Contra cronometru", "en": "⏱ Against the clock", "fr": "⏱ Contre la montre"}, "timed_s": {"ro": "timp limitat, bonus pe viteză", "en": "time limit, speed bonus", "fr": "temps limité, bonus de vitesse"}, "train": {"ro": "🧘 Antrenament", "en": "🧘 Practice", "fr": "🧘 Entraînement"}, "train_s": {"ro": "fără timp", "en": "no timer", "fr": "sans chrono"}, "pct_ok": {"ro": " · {0}% corect", "en": " · {0}% right", "fr": " · {0} % juste"}, "best_rec": {"ro": " · record {0}/{1} în {2}", "en": " · best {0}/{1} in {2}", "fr": " · record {0}/{1} en {2}"}, "mixed_s": {"ro": "câte puțin din toate", "en": "a bit of everything", "fr": "un peu de tout"}, "to_review": {"ro": " · {0} greșeli de recapitulat", "en": " · {0} mistakes to review", "fr": " · {0} erreurs à revoir"}, "math_cap_hit": {"ro": "Limita de azi ({0} ⭐ pentru recompense) e atinsă. Punctele pentru clasament se adună în continuare.", "en": "Today’s limit ({0} ⭐ for rewards) is reached. Leaderboard points still add up.", "fr": "Limite du jour ({0} ⭐ pour les récompenses) atteinte. Les points du classement continuent."}, "math_cap": {"ro": "Azi: {0} / {1} ⭐ câștigate.", "en": "Today: {0} / {1} ⭐ earned.", "fr": "Aujourd’hui : {0} / {1} ⭐ gagnées."}, "ph_easy": {"ro": "🟢 Ușor", "en": "🟢 Easy", "fr": "🟢 Facile"}, "ph_med": {"ro": "🟡 Mediu", "en": "🟡 Medium", "fr": "🟡 Moyen"}, "ph_hard": {"ro": "🔴 Greu", "en": "🔴 Hard", "fr": "🔴 Difficile"}, "review": {"ro": " · 🔁 recapitulare", "en": " · 🔁 review", "fr": " · 🔁 révision"}, "hard_locked": {"ro": "nivelul greu nu a fost deblocat", "en": "hard level not unlocked", "fr": "niveau difficile non débloqué"}, "hard_unlocked": {"ro": "🔓 Nivel greu deblocat!", "en": "🔓 Hard level unlocked!", "fr": "🔓 Niveau difficile débloqué !"}, "type_answer": {"ro": "Scrie un răspuns", "en": "Type an answer", "fr": "Écris une réponse"}, "not_simplest": {"ro": "nu e în forma cea mai simplă · ", "en": "not in simplest form · ", "fr": "pas sous la forme la plus simple · "}, "ups_unlocked": {"ro": "🔓 Ai deblocat nivelul greu în această sesiune.", "en": "🔓 You unlocked the hard level this session.", "fr": "🔓 Tu as débloqué le niveau difficile pendant cette session."}, "ups_locked": {"ro": "Nivelul greu se deblochează cu cel puțin {0}% răspunsuri corecte la primele {1} întrebări.", "en": "The hard level unlocks with at least {0}% right in the first {1} questions.", "fr": "Le niveau difficile se débloque avec au moins {0} % de bonnes réponses aux {1} premières questions."}, "ups_up": {"ro": "⬆️ {0}: data viitoare pornești de la un nivel mai avansat.", "en": "⬆️ {0}: next time you start at a higher level.", "fr": "⬆️ {0} : la prochaine fois, tu commences à un niveau plus avancé."}, "ups_down": {"ro": "{0}: data viitoare pornești din nou de la nivelul normal.", "en": "{0}: next time you start at the normal level again.", "fr": "{0} : la prochaine fois, tu recommences au niveau normal."}, "time_up": {"ro": "⏰ Timpul a expirat!", "en": "⏰ Time is up!", "fr": "⏰ Temps écoulé !"}, "n_correct": {"ro": "{0}/{1} corecte", "en": "{0}/{1} right", "fr": "{0}/{1} justes"}, "in_time": {"ro": "în {0}", "en": "in {0}", "fr": "en {0}"}, "unanswered": {"ro": " · {0} fără răspuns", "en": " · {0} not answered", "fr": " · {0} sans réponse"}, "pts_answers": {"ro": "{0} pentru răspunsuri", "en": "{0} for answers", "fr": "{0} pour les réponses"}, "pts_bonus": {"ro": " + {0} bonus", "en": " + {0} bonus", "fr": " + {0} bonus"}, "review_h": {"ro": "De recapitulat (revin data viitoare)", "en": "To review (they come back next time)", "fr": "À revoir (elles reviendront la prochaine fois)"}, "show_all_ex": {"ro": "💡 Arată toate explicațiile", "en": "💡 Show all explanations", "fr": "💡 Afficher toutes les explications"}, "your_ans": {"ro": "Răspunsul tău:", "en": "Your answer:", "fr": "Ta réponse :"}, "correct": {"ro": "Corect:", "en": "Correct:", "fr": "Correct :"}, "explain": {"ro": "💡 Explicație", "en": "💡 Explanation", "fr": "💡 Explication"}, "hide_ex": {"ro": "Ascunde explicația", "en": "Hide explanation", "fr": "Masquer l’explication"}, "mental_tip": {"ro": "Truc pentru calcul mental:", "en": "Mental maths trick:", "fr": "Astuce de calcul mental :"}, "again": {"ro": "Încă o sesiune", "en": "Another session", "fr": "Une autre session"}, "math_menu": {"ro": "Meniu Mate", "en": "Maths menu", "fr": "Menu maths"}, "quit_quiz": {"ro": "Ieși din sesiune? Nu primești puncte pentru ea.", "en": "Leave the session? You get no points for it.", "fr": "Quitter la session ? Tu n’auras pas de points pour celle-ci."}, "td_times": {"ro": "tabla înmulțirii, împărțire", "en": "times tables, division", "fr": "tables de multiplication, division"}, "td_place": {"ro": "rotunjire, negative, cifre romane", "en": "rounding, negatives, Roman numerals", "fr": "arrondis, nombres négatifs, chiffres romains"}, "td_written": {"ro": "înmulțiri și împărțiri mari", "en": "big multiplications and divisions", "fr": "grandes multiplications et divisions"}, "td_fractions": {"ro": "fracții", "en": "fractions", "fr": "fractions"}, "td_decimals": {"ro": "zecimale și procente", "en": "decimals and percentages", "fr": "décimaux et pourcentages"}, "td_factors": {"ro": "divizori, prime, pătrate", "en": "factors, primes, squares", "fr": "diviseurs, nombres premiers, carrés"}, "td_measures": {"ro": "unități, perimetru, arie, timp", "en": "units, perimeter, area, time", "fr": "unités, périmètre, aire, temps"}, "td_problems": {"ro": "probleme cu text", "en": "word problems", "fr": "problèmes"}, "gift_g1": {"ro": "Desert la alegere", "en": "Dessert of your choice", "fr": "Dessert au choix"}, "gift_g2": {"ro": "Ieșire la film", "en": "Trip to the cinema", "fr": "Sortie au cinéma"}, "gift_g3": {"ro": "Joc nou / DLC", "en": "New game / DLC", "fr": "Nouveau jeu / DLC"}};
+function ui(){const p=me&&L.player?(L.store.players||{})[L.player]:null;return (p&&p.ui)||L.ui||((navigator.language||"").slice(0,2)==="fr"?"fr":(navigator.language||"").slice(0,2)==="en"?"en":"ro")}
+function t(k,...a){const e=I18N[k];let s=e?(e[ui()]??e.ro):k;return String(s).replace(/\{(\d)\}/g,(_,i)=>a[i])}
+const tt=(...a)=>t(...a);
+function applyI18n(){document.documentElement.lang=ui();document.title=t("title");
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder=t(el.dataset.tp));
+  const h=document.getElementById("howTo");if(h)h.innerHTML=t("how_html");
+  const mi=document.getElementById("mathIntro");if(mi)mi.textContent=t("math_intro",(L.store.settings||{}).hardPct||80)}
 /* ---------- persistence ---------- */
 const KEY="ghicesteCuvantul.v2";
 let memCopy=null;
@@ -259,7 +273,7 @@ const dev=()=>(L.dev[L.player]=L.dev[L.player]||{game:null,recent:{}});
 function norm(w){return w.toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae").normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function fmtDate(ts){const d=new Date(ts);return d.toLocaleDateString("ro-RO",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"})}
+function fmtDate(ts){const d=new Date(ts);return d.toLocaleDateString(ui(),{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString(ui(),{hour:"2-digit",minute:"2-digit"})}
 function toast(m,ms=1700){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),ms)}
 function hashPin(p){let h=2166136261;for(const c of "gc-salt:"+p){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 function cleanName(n){return n.replace(/[^\p{L}\p{N} _-]/gu,"").replace(/\s+/g," ").trim()}
@@ -310,13 +324,13 @@ async function pull(){
     const remote=await r.json();
     if(L.queue.length)return; // a new local change arrived meanwhile; next pull will catch up
     L.store=Object.assign({settings:{},players:{},requests:{},daily:{}},remote||{});
-    saveLS();setDot("ok");rerender();
+    saveLS();setDot("ok");migrateSettings();rerender();
   }catch(e){setDot("err")}
 }
 async function connect(db,fam){
   db=db.trim().replace(/\/+$/,"");
-  if(!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/i.test(db))return toast("Adresa Firebase nu pare corectă",2500);
-  if(!/^[A-Za-z0-9-]{16,40}$/.test(fam))return toast("Codul de familie e invalid");
+  if(!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/i.test(db))return toast(t("fb_bad"),2500);
+  if(!/^[A-Za-z0-9-]{16,40}$/.test(fam))return toast(t("fam_bad"));
   const old=L.cfg;L.cfg={db,fam};
   try{
     const r=await fetch(famUrl(""));if(!r.ok)throw new Error("HTTP "+r.status);
@@ -327,15 +341,15 @@ async function connect(db,fam){
       for(const [n,p] of Object.entries(L.store.players||{})){if(!merged.players[n]){merged.players[n]=p;await fetch(famUrl("players/"+n),{method:"PUT",body:JSON.stringify(p)})}}
       L.store=merged;
     }
-    L.queue=[];saveLS();setDot("ok");toast("Conectat ✅");rerender();
-  }catch(e){L.cfg=old;saveLS();toast("Nu m-am putut conecta: "+e.message,3000)}
+    L.queue=[];saveLS();setDot("ok");toast(t("connected"));rerender();
+  }catch(e){L.cfg=old;saveLS();toast(t("conn_fail",e.message),3000)}
 }
 function inviteLink(){const u=new URL(location.href.split("#")[0].split("?")[0]);u.searchParams.set("db",L.cfg.db);u.searchParams.set("fam",L.cfg.fam);return u.toString()}
 setInterval(()=>{if(document.visibilityState==="visible")pull()},20000);
 addEventListener("online",pull);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
 
 /* ---------- scoring ---------- */
-function scoreFor(n,used,maxA,streak,daily){const base=(maxA-used+1)*n*2;const bonus=Math.min(25,Math.max(0,streak-1)*5);const dbonus=daily?Math.round(base*.5):0;return {base,bonus,dbonus,total:base+bonus+dbonus}}
+function scoreFor(n,used,maxA,streak,daily){const base=(maxA-used+1)*n*3;const bonus=Math.min(40,Math.max(0,streak-1)*8);const dbonus=daily?Math.round(base*.5):0;return {base,bonus,dbonus,total:base+bonus+dbonus}}
 function dayEarned(){const p=me();return p&&p.dayDate===today()?p.dayEarned||0:0}
 function award(total){ // respects the daily cap; returns points actually given
   const cap=sett().cap, left=Math.max(0,cap-dayEarned()), give=Math.min(total,left);
@@ -353,11 +367,15 @@ function dailyRec(lang,name){return ((st().daily||{})[today()]||{})[lang]?.[name
 /* ---------- views ---------- */
 const VIEWS=["vLoading","vWho","vSetup","vGame","vMath","vQuiz","vQuizDone","vTop","vRew","vParent"];
 let cur="vLoading";
-function show(v){cur=v;VIEWS.forEach(x=>$(x).classList.toggle("hide",x!==v));
+const DEF_GIFT_RO={g1:"Desert la alegere",g2:"Ieșire la film",g3:"Joc nou / DLC"};
+function gname(id,g){return DEF_GIFT_RO[id]===g.name?t("gift_"+id):g.name}
+function renderUiChips(id){const el=$(id);if(!el)return;el.innerHTML=[["ro","🇷🇴 Română"],["en","🇬🇧 English"],["fr","🇫🇷 Français"]].map(([k,n])=>`<button class="chip ${ui()===k?"on":""}" data-u="${k}">${n}</button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{L.ui=b.dataset.u;saveLS();if(L.player&&me())patch("players/"+L.player,{ui:L.ui});applyI18n();rerender();renderUiChips(id)})}
+function show(v){applyI18n();cur=v;VIEWS.forEach(x=>$(x).classList.toggle("hide",x!==v));
   $("tabPlay").classList.toggle("on",v==="vSetup"||v==="vGame");$("tabMath").classList.toggle("on",v==="vMath"||v==="vQuiz"||v==="vQuizDone");$("tabTop").classList.toggle("on",v==="vTop");$("tabRew").classList.toggle("on",v==="vRew"||v==="vParent");
   document.querySelector("nav").classList.toggle("hide",v==="vWho"||v==="vLoading");refreshTop()}
-function refreshTop(){const p=me();$("whoName").textContent=L.player||"Alege jucătorul";$("ptsTop").textContent=p?p.points:0}
-function rerender(){refreshTop();
+function refreshTop(){const p=me();$("whoName").textContent=L.player||t("choose_player");$("ptsTop").textContent=p?p.points:0}
+function rerender(){applyI18n();refreshTop();if(cur==="vGame"&&dev().game)renderGame();
   if(L.player&&!me()){put("players/"+L.player,newPlayer())}
   if(cur==="vSetup")renderSetup();else if(cur==="vMath")renderMath();else if(cur==="vTop")renderTop();else if(cur==="vRew")renderRewards();else if(cur==="vParent")renderParent();else if(cur==="vWho")renderWho()}
 function goHome(){const g=dev().game;if(g&&!g.done){renderGame();show("vGame")}else{renderSetup();show("vSetup")}}
@@ -368,39 +386,39 @@ $("tabRew").onclick=()=>{renderRewards();show("vRew")};
 $("whoBtn").onclick=()=>{if(WORDS){renderWho();show("vWho")}};
 
 /* ---------- who is playing ---------- */
-function renderWho(){
+function renderWho(){renderUiChips("uiChips");
   const names=Object.keys(st().players||{}).sort((a,b)=>a.localeCompare(b));
-  $("whoList").innerHTML=names.length?names.map(n=>`<div class="line"><div><div class="t ${n===L.player?"me":""}">${esc(n)}</div><div class="s">${(st().players[n].points||0)} ⭐</div></div><button class="btn sm" data-n="${esc(n)}">Joc eu</button></div>`).join(""):`<p class="note">Niciun jucător încă. Scrie-ți numele mai jos.</p>`;
+  $("whoList").innerHTML=names.length?names.map(n=>`<div class="line"><div><div class="t ${n===L.player?"me":""}">${esc(n)}</div><div class="s">${(st().players[n].points||0)} ⭐</div></div><button class="btn sm" data-n="${esc(n)}">${t("play_me")}</button></div>`).join(""):`<p class="note">${t("no_players")}</p>`;
   $("whoList").querySelectorAll("button").forEach(b=>b.onclick=()=>{L.player=b.dataset.n;saveLS();goHome()});
 }
 $("newNameBtn").onclick=()=>{
   const n=cleanName($("newName").value);
-  if(n.length<2)return toast("Numele trebuie să aibă cel puțin 2 caractere");
+  if(n.length<2)return toast(t("name_short"));
   const exists=Object.keys(st().players||{}).find(x=>x.toLowerCase()===n.toLowerCase());
-  if(exists)return toast("Numele există deja. Apasă „Joc eu” lângă el.",2400);
-  put("players/"+n,newPlayer());L.player=n;$("newName").value="";saveLS();goHome();
+  if(exists)return toast(t("name_exists",t("play_me")),2400);
+  put("players/"+n,Object.assign(newPlayer(),{ui:ui()}));L.player=n;$("newName").value="";saveLS();goHome();
 };
 
 /* ---------- setup ---------- */
-function renderSetup(){
+function renderSetup(){renderUiChips("uiChips2");
   const p=me();if(!p)return;
   // daily box
   const dl=L.lang;
   const rec=dailyRec(dl);
-  $("dailyBox").innerHTML=`<div class="t">🌟 Cuvântul zilei · ${LANGS[dl].flag}</div><div class="note" style="color:#c9d4f5">Același cuvânt de ${DAILY_LEN} litere pentru toată familia. O singură încercare pe zi pentru fiecare limbă, +50% puncte.</div>`+
-   (rec?`<div style="margin-top:8px;font-weight:700">${rec.won?`✅ Ghicit din ${rec.att} încercări${rec.hints?` (${rec.hints} indicii)`:""} · +${rec.score} ⭐`:"❌ Nu l-ai ghicit azi"}</div><div class="note">Revino mâine sau încearcă altă limbă.</div>`
-        :`<button class="btn gold" id="dailyBtn">Joacă cuvântul zilei</button>`);
+  $("dailyBox").innerHTML=`<div class="t">${t("daily_title",LANGS[dl].flag)}</div><div class="note" style="color:#c9d4f5">${t("daily_note",DAILY_LEN)}</div>`+
+   (rec?`<div style="margin-top:8px;font-weight:700">${rec.won?t("daily_won",rec.att,rec.hints?t("n_hints",rec.hints):"",rec.score):t("daily_lost")}</div><div class="note">${t("daily_again")}</div>`
+        :`<button class="btn gold" id="dailyBtn">${t("daily_play")}</button>`);
   if(!rec)$("dailyBtn").onclick=()=>startGame("daily");
   $("langChips").innerHTML=Object.entries(LANGS).map(([k,v])=>`<button class="chip ${L.lang===k?"on":""}" data-l="${k}">${v.flag}<small>${v.name}</small></button>`).join("");
-  $("lenChips").innerHTML=LENS.map(n=>`<button class="chip ${L.len===n?"on":""}" data-n="${n}">${n}<small>${n+1} încercări</small></button>`).join("");
+  $("lenChips").innerHTML=LENS.map(n=>`<button class="chip ${L.len===n?"on":""}" data-n="${n}">${n}<small>${t("tries_n",n+1)}</small></button>`).join("");
   $("langChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{L.lang=b.dataset.l;saveLS();renderSetup()});
   $("lenChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{L.len=+b.dataset.n;saveLS();renderSetup()});
-  $("setupInfo").textContent=`${WORDS[L.lang].secrets[L.len].length} cuvinte posibile. Din prima: ${scoreFor(L.len,1,L.len+1,0).base} puncte, din ultima: ${L.len*2}.`;
+  $("setupInfo").textContent=t("setup_info",WORDS[L.lang].secrets[L.len].length,scoreFor(L.len,1,L.len+1,0).base,scoreFor(L.len,L.len+1,L.len+1,0).base);
   const g=dev().game;$("resumeBtn").classList.toggle("hide",!(g&&!g.done));
   const cap=sett().cap,de=dayEarned();
-  $("capInfo").textContent=de>=cap?`Ai atins limita de azi: ${cap} ⭐ pentru recompense. Jocurile dau în continuare puncte pentru clasament.`:`Azi: ${de} din maximum ${cap} ⭐ pentru recompense. Punctele pentru clasament nu au limită.`;
+  $("capInfo").textContent=de>=cap?t("cap_reached",cap):t("cap_today",de,cap);
   $("capBar").style.width=Math.min(100,cap?de*100/cap:100)+"%";
-  $("stats").innerHTML=`<div class="stat"><b>${p.played||0}</b><span>jocuri</span></div><div class="stat"><b>${p.played?Math.round((p.won||0)*100/p.played):0}%</b><span>câștigate</span></div><div class="stat"><b>${p.streak||0}</b><span>serie</span></div><div class="stat"><b>${p.best||0}</b><span>record</span></div>`;
+  $("stats").innerHTML=`<div class="stat"><b>${p.played||0}</b><span>${t("games")}</span></div><div class="stat"><b>${p.played?Math.round((p.won||0)*100/p.played):0}%</b><span>${t("won_pct")}</span></div><div class="stat"><b>${p.streak||0}</b><span>${t("streak")}</span></div><div class="stat"><b>${p.best||0}</b><span>${t("record")}</span></div>`;
 }
 $("startBtn").onclick=()=>{const g=dev().game;if(g&&!g.done&&g.rows.length)endGame(false);startGame("free")};
 $("resumeBtn").onclick=()=>{renderGame();show("vGame")};
@@ -412,7 +430,7 @@ function pickSecret(lang,n){
 }
 function startGame(mode){
   const daily=mode==="daily", n=daily?DAILY_LEN:L.len;
-  if(daily&&dailyRec(L.lang))return toast("Ai jucat deja cuvântul zilei în limba asta");
+  if(daily&&dailyRec(L.lang))return toast(t("daily_done"));
   dev().game={kind:"word",mode,lang:L.lang,len:n,max:n+1,secret:daily?dailyWord(L.lang):pickSecret(L.lang,n),rows:[],cur:Array(n).fill(""),pos:0,hints:[],done:false,won:false,date:today()};
   saveLS();renderGame();show("vGame");
 }
@@ -427,16 +445,16 @@ function renderGame(anim=false){
   const g=dev().game;if(!g)return;
   const cs=Math.min(58,Math.floor((Math.min(innerWidth,520)-28-(g.len-1)*6)/g.len));
   $("grid").style.setProperty("--cs",cs+"px");
-  const tryTxt=`Încercarea ${Math.min(g.rows.length+(g.done?0:1),g.max)}/${g.max}`;$("gInfo").textContent=`${g.mode==="daily"?"🌟 Cuvântul zilei · ":""}${LANGS[g.lang].flag} ${g.len} litere · ${tryTxt}`;
+  const tryTxt=t("try_n",Math.min(g.rows.length+(g.done?0:1),g.max),g.max);$("gInfo").textContent=`${g.mode==="daily"?t("daily_short"):""}${LANGS[g.lang].flag} ${t("letters_n",g.len)} · ${tryTxt}`;
   let h="";
   g.rows.forEach((r,ri)=>{h+=`<div class="row">`;for(let i=0;i<g.len;i++){const fl=anim&&ri===g.rows.length-1;h+=`<div class="cell ${r.res[i]} ${fl?"flip":""}" style="${fl?`animation-delay:${i*90}ms`:""}">${r.word[i]}</div>`}h+=`</div>`});
-  if(!g.done){h+=`<div class="prompt">${g.rows.length?"Introdu un nou cuvânt":"Introdu cuvântul"}</div><div class="row" id="curRow">`;curArr(g);for(let i=0;i<g.len;i++){const c=g.cur[i]||"";h+=`<div class="cell tap ${c?"fill":""} ${i===g.pos?"cur":""}" data-i="${i}">${c}</div>`}h+=`</div>`}
+  if(!g.done){h+=`<div class="prompt">${g.rows.length?t("enter_new"):t("enter_word")}</div><div class="row" id="curRow">`;curArr(g);for(let i=0;i<g.len;i++){const c=g.cur[i]||"";h+=`<div class="cell tap ${c?"fill":""} ${i===g.pos?"cur":""}" data-i="${i}">${c}</div>`}h+=`</div>`}
   $("grid").innerHTML=h;
   document.querySelectorAll("#curRow .cell").forEach(el=>el.onclick=()=>{g.pos=+el.dataset.i;saveLS();renderGame()});
-  $("hints").innerHTML=g.hints.map(x=>`<span class="hint">💡 Poziția ${x.pos+1}: ${x.ch.toUpperCase()}</span>`).join("");
+  $("hints").innerHTML=g.hints.map(x=>`<span class="hint">${t("hint_pos",x.pos+1,x.ch.toUpperCase())}</span>`).join("");
   const cost=sett().hint;
   $("hintWrap").classList.toggle("hide",g.done);$("quitBtn").classList.toggle("hide",g.done);
-  $("hintBtn").textContent=g.hints.length>=MAX_HINTS?"💡 Fără indicii rămase":`💡 Indiciu (${cost} ⭐) · ${MAX_HINTS-g.hints.length} rămase`;
+  $("hintBtn").textContent=g.hints.length>=MAX_HINTS?t("no_hints"):t("hint_btn",cost,MAX_HINTS-g.hints.length);
   $("hintBtn").disabled=g.hints.length>=MAX_HINTS;
   renderKB();renderResult();
 }
@@ -461,8 +479,8 @@ function press(k){
 function submit(){
   const g=dev().game;
   curArr(g);const w=g.cur.join("");
-  if(g.cur.some(c=>!c)){shake();return toast(`Completează toate cele ${g.len} căsuțe`)}
-  if(!isValid(g.lang,w)){shake();return toast("Nu e un cuvânt din dicționar")}
+  if(g.cur.some(c=>!c)){shake();return toast(t("fill_all",g.len))}
+  if(!isValid(g.lang,w)){shake();return toast(t("not_word"))}
   const res=evaluate(w,norm(g.secret));g.rows.push({word:w,res});g.cur=Array(g.len).fill("");g.pos=0;
   const won=res.every(x=>x==="g");
   if(won||g.rows.length>=g.max)endGame(won);else saveLS();
@@ -472,12 +490,12 @@ function shake(){const r=$("curRow");if(r){r.classList.remove("shake");void r.of
 $("hintBtn").onclick=()=>{
   const g=dev().game,p=me(),cost=sett().hint;
   if(g.hints.length>=MAX_HINTS)return;
-  if(p.points<cost)return toast(`Îți trebuie ${cost} ⭐ pentru un indiciu`);
+  if(p.points<cost)return toast(t("hint_need",cost));
   const sec=norm(g.secret),known=new Set(g.hints.map(x=>x.pos));
   g.rows.forEach(r=>r.res.forEach((v,i)=>{if(v==="g")known.add(i)}));
   const free=[...Array(g.len).keys()].filter(i=>!known.has(i));
-  if(!free.length)return toast("Știi deja toate pozițiile verzi!");
-  confirmBox(`Plătești ${cost} ⭐ pentru o literă la locul ei?`,()=>{
+  if(!free.length)return toast(t("hint_known"));
+  confirmBox(t("hint_confirm",cost),()=>{
     const pos=free[Math.floor(Math.random()*free.length)];
     g.hints.push({pos,ch:sec[pos]});inc("players/"+L.player,{points:-cost});saveLS();renderGame();refreshTop();
   });
@@ -496,19 +514,19 @@ function renderResult(){
   const g=dev().game;if(!g.done){$("resultBox").innerHTML="";return}
   const w=`<div class="word">${esc(g.secret)}</div>`;
   let capNote="";
-  if(g.won&&g.given<g.score.total)capNote=`<div class="capbox">⭐ +${g.given} pentru recompense<br><span>Ai atins limita de azi (${sett().cap} ⭐ pentru timp de ecran și cadouri). Punctele de joc intră în continuare în clasament.</span></div>`;
-  const detail=g.won?`${g.score.base} de bază${g.score.dbonus?` + ${g.score.dbonus} cuvântul zilei`:""}${g.score.bonus?` + ${g.score.bonus} serie`:""}`:"";
+  if(g.won&&g.given<g.score.total)capNote=`<div class="capbox">${t("cap_box",g.given,sett().cap)}</div>`;
+  const detail=g.won?`${t("pts_base",g.score.base)}${g.score.dbonus?t("pts_daily",g.score.dbonus):""}${g.score.bonus?t("pts_streak",g.score.bonus):""}`:"";
   $("resultBox").innerHTML=(g.won
-   ?`<div class="result"><div>🎉 Bravo! Ghicit din ${g.rows.length} ${g.rows.length===1?"încercare":"încercări"}</div>${w}${g.given<g.score.total?`<div class="big">+${g.score.total} puncte</div>`:`<div class="big" style="color:var(--yellow)">+${g.given} ⭐</div>`}<div class="note">${detail}</div>${capNote}`
-   :`<div class="result"><div>😕 Nu de data asta. Cuvântul era:</div>${w}<div class="note">0 puncte · seria a fost resetată</div>`)
-   +`<button class="btn" id="againBtn">${g.mode==="daily"?"Joc liber":"Joc nou"}</button><button class="btn sec" id="setBtn">Meniu</button>${g.mode==="daily"?`<button class="btn sec" id="seeTop">Vezi clasamentul zilei</button>`:""}</div>`;
+   ?`<div class="result"><div>${t("won_in",g.rows.length===1?t("try1"):t("tries",g.rows.length))}</div>${w}${g.given<g.score.total?`<div class="big">${t("points_n",g.score.total)}</div>`:`<div class="big" style="color:var(--yellow)">+${g.given} ⭐</div>`}<div class="note">${detail}</div>${capNote}`
+   :`<div class="result"><div>${t("lost")}</div>${w}<div class="note">${t("lost_note")}</div>`)
+   +`<button class="btn" id="againBtn">${g.mode==="daily"?t("free_game"):t("new_game")}</button><button class="btn sec" id="setBtn">${t("menu")}</button>${g.mode==="daily"?`<button class="btn sec" id="seeTop">${t("see_day_top")}</button>`:""}</div>`;
   $("againBtn").onclick=()=>{if(g.mode==="free"){L.lang=g.lang;L.len=g.len}startGame("free")};
   $("setBtn").onclick=()=>{renderSetup();show("vSetup")};
   if($("seeTop"))$("seeTop").onclick=()=>{topTab="day";renderTop();show("vTop")};
 }
 $("quitBtn").onclick=()=>{const g=dev().game;
   if(!g.rows.length&&g.mode==="free"){dev().game=null;saveLS();renderSetup();show("vSetup");return}
-  confirmBox(g.mode==="daily"?"Renunți la cuvântul zilei? Nu-l mai poți juca azi în limba asta.":"Renunți? Jocul se numără ca pierdut.",()=>{endGame(false);renderGame()})};
+  confirmBox(g.mode==="daily"?t("quit_daily"):t("quit_game"),()=>{endGame(false);renderGame()})};
 document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT/.test(document.activeElement.tagName))return;
   if(cur==="vQuiz"&&QZ){if(e.key==="Enter")quizKey("OK");else if(e.key==="Backspace")quizKey("⌫");else if(/^[0-9./]$/.test(e.key))quizKey(e.key);else if(e.key==="-")quizKey("−");return}
   if(e.key==="Enter")press("enter");else if(e.key==="Backspace")press("back");else if(e.key==="ArrowLeft")press("left");else if(e.key==="ArrowRight")press("right");
@@ -518,101 +536,101 @@ addEventListener("resize",()=>{if(cur==="vGame")renderGame()});
 /* ---------- leaderboard ---------- */
 let topTab="day";
 function renderTop(){
-  const tabs={day:"🌟 Azi",total:"⭐ Total",streak:"🔥 Serie"};
+  const tabs={day:t("top_day"),total:t("top_total"),streak:t("top_streak")};
   $("topTabs").innerHTML=Object.entries(tabs).map(([k,v])=>`<button class="chip ${topTab===k?"on":""}" data-t="${k}">${v}</button>`).join("");
   $("topTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{topTab=b.dataset.t;renderTop()});
   const P=st().players||{};let rows=[];
   if(topTab==="day"){
     const d=(st().daily||{})[today()]||{};let h="";
     for(const lang of Object.keys(LANGS)){const r=Object.entries(d[lang]||{}).sort((a,b)=>(b[1].won-a[1].won)||(a[1].att-b[1].att)||((a[1].hints||0)-(b[1].hints||0))||(a[1].ts-b[1].ts));
-      h+=`<h2>${LANGS[lang].flag} ${LANGS[lang].name}</h2><div class="card">`+(r.length?r.map(([n,x],i)=>`<div class="line"><span class="rank">${i+1}.</span><div style="flex:1"><div class="t ${n===L.player?"me":""}">${esc(n)}</div><div class="s">${x.won?`${x.att} încercări${x.hints?` · ${x.hints} indicii`:""}`:"nu a ghicit"}</div></div><span class="badge ${x.won?"ok":"no"}">${x.won?"+"+x.score+" ⭐":"✕"}</span></div>`).join(""):`<p class="note" style="margin:0">Nimeni n-a jucat încă azi.</p>`)+`</div>`}
+      h+=`<h2>${LANGS[lang].flag} ${LANGS[lang].name}</h2><div class="card">`+(r.length?r.map(([n,x],i)=>`<div class="line"><span class="rank">${i+1}.</span><div style="flex:1"><div class="t ${n===L.player?"me":""}">${esc(n)}</div><div class="s">${x.won?`${t("n_tries_short",x.att)}${x.hints?t("hints_short",x.hints):""}`:t("not_guessed")}</div></div><span class="badge ${x.won?"ok":"no"}">${x.won?"+"+x.score+" ⭐":"✕"}</span></div>`).join(""):`<p class="note" style="margin:0">${t("nobody_today")}</p>`)+`</div>`}
     $("topBody").innerHTML=h;
   }else{
     const key=topTab==="total"?"earned":"best";
     rows=Object.entries(P).sort((a,b)=>(b[1][key]||0)-(a[1][key]||0));
-    $("topBody").innerHTML=`<div class="card">`+(rows.length?rows.map(([n,p],i)=>`<div class="line"><span class="rank">${["🥇","🥈","🥉"][i]||i+1+"."}</span><div style="flex:1"><div class="t ${n===L.player?"me":""}">${esc(n)}</div><div class="s">${p.won||0} câștigate din ${p.played||0}</div></div><b>${topTab==="total"?(p.earned||0)+" ⭐":(p.best||0)+" 🔥"}</b></div>`).join(""):`<p class="note">Niciun jucător.</p>`)+`</div>`;
+    $("topBody").innerHTML=`<div class="card">`+(rows.length?rows.map(([n,p],i)=>`<div class="line"><span class="rank">${["🥇","🥈","🥉"][i]||i+1+"."}</span><div style="flex:1"><div class="t ${n===L.player?"me":""}">${esc(n)}</div><div class="s">${t("won_of",p.won||0,p.played||0)}</div></div><b>${topTab==="total"?(p.earned||0)+" ⭐":(p.best||0)+" 🔥"}</b></div>`).join(""):`<p class="note">${t("no_player")}</p>`)+`</div>`;
   }
-  $("topNote").textContent=(topTab==="total"?"Total = puncte câștigate de la început (cele cheltuite pe recompense nu scad clasamentul). ":"")+(L.cfg.db?"Clasamentul se actualizează automat între telefoane.":"Fără sincronizare, clasamentul arată doar jucătorii de pe acest telefon. Părintele o poate activa din Zona părintelui.");
+  $("topNote").textContent=(topTab==="total"?t("top_total_note"):"")+(L.cfg.db?t("top_sync"):t("top_nosync"));
 }
 
 /* ---------- rewards ---------- */
 function redeem(kind,label,cost){
-  const p=me();if(p.points<cost)return toast(`Îți mai trebuie ${cost-p.points} ⭐`);
-  confirmBox(`Schimbi ${cost} ⭐ pe: ${label}?`,()=>{
+  const p=me();if(p.points<cost)return toast(t("need_more",cost-p.points));
+  confirmBox(t("redeem_q",cost,label),()=>{
     inc("players/"+L.player,{points:-cost});
     put("requests/"+rid(),{player:L.player,kind,label,cost,ts:Date.now(),status:"pending"});
-    renderRewards();toast("Cerere trimisă! Un părinte o va aproba ✅",2300)});
+    renderRewards();toast(t("req_sent"),2300)});
 }
 function renderRewards(){
   const p=me(),s=sett();if(!p)return;refreshTop();
   $("rewName").textContent=L.player;$("ptsBig").textContent=p.points;
-  $("rateInfo").textContent=`1 minut = ${s.rate} puncte. Alege câte minute vrei:`;
-  $("timeChips").innerHTML=[5,10,15,30,60].map(m=>{const c=m*s.rate;return `<button class="chip" data-m="${m}" ${p.points<c?'style="opacity:.45"':""}>${m} min<small>${c} ⭐</small></button>`}).join("");
-  $("timeChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{const m=+b.dataset.m;redeem("time",`${m} minute de ecran`,m*s.rate)});
+  $("rateInfo").textContent=t("rate_info",s.rate);
+  $("timeChips").innerHTML=[5,10,15,30].map(m=>{const c=m*s.rate;return `<button class="chip" data-m="${m}" ${p.points<c?'style="opacity:.45"':""}>${m} min<small>${c} ⭐</small></button>`}).join("");
+  $("timeChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{const m=+b.dataset.m;redeem("time",t("min_screen",m),m*s.rate)});
   const gifts=Object.entries(s.gifts||{}).sort((a,b)=>a[1].cost-b[1].cost);
-  $("giftList").innerHTML=gifts.length?gifts.map(([id,g])=>`<div class="line"><div><div class="t">${esc(g.name)}</div><div class="s">${g.cost} ⭐${p.points<g.cost?` · îți mai trebuie ${g.cost-p.points}`:""}</div></div><button class="btn sm" data-g="${esc(id)}" ${p.points<g.cost?"disabled":""}>Ia-l</button></div>`).join(""):`<p class="note">Niciun cadou în catalog.</p>`;
-  $("giftList").querySelectorAll("button").forEach(b=>b.onclick=()=>{const g=s.gifts[b.dataset.g];redeem("gift",g.name,g.cost)});
+  $("giftList").innerHTML=gifts.length?gifts.map(([id,g])=>`<div class="line"><div><div class="t">${esc(gname(id,g))}</div><div class="s">${g.cost} ⭐${p.points<g.cost?t("still_need",g.cost-p.points):""}</div></div><button class="btn sm" data-g="${esc(id)}" ${p.points<g.cost?"disabled":""}>${t("take_it")}</button></div>`).join(""):`<p class="note">${t("no_gifts")}</p>`;
+  $("giftList").querySelectorAll("button").forEach(b=>b.onclick=()=>{const g=s.gifts[b.dataset.g];redeem("gift",gname(b.dataset.g,g),g.cost)});
   const mine=Object.values(st().requests||{}).filter(r=>r.player===L.player).sort((a,b)=>b.ts-a.ts).slice(0,30);
-  $("history").innerHTML=mine.length?mine.map(h=>`<div class="line"><div><div class="t">${h.kind==="time"?"⏱️":"🎁"} ${esc(h.label)}</div><div class="s">${fmtDate(h.ts)} · ${h.cost} ⭐</div></div><span class="badge ${h.status==="done"?"ok":""}">${h.status==="done"?"acordat":"așteaptă"}</span></div>`).join(""):`<p class="note">Încă nimic. Joacă și strânge puncte!</p>`;
+  $("history").innerHTML=mine.length?mine.map(h=>`<div class="line"><div><div class="t">${h.kind==="time"?"⏱️":"🎁"} ${esc(h.label)}</div><div class="s">${fmtDate(h.ts)} · ${h.cost} ⭐</div></div><span class="badge ${h.status==="done"?"ok":""}">${h.status==="done"?t("granted"):t("waiting")}</span></div>`).join(""):`<p class="note">${t("nothing_yet")}</p>`;
 }
 
 /* ---------- modal ---------- */
 function modal(html){$("modalHost").innerHTML=`<div class="modal"><div class="card">${html}</div></div>`}
 function closeModal(){$("modalHost").innerHTML=""}
-function confirmBox(msg,ok){modal(`<p style="margin-top:0">${esc(msg)}</p><div class="frm"><button class="btn sec sm" id="mNo" style="flex:1">Nu</button><button class="btn sm" id="mYes" style="flex:1">Da</button></div>`);$("mNo").onclick=closeModal;$("mYes").onclick=()=>{closeModal();ok()}}
+function confirmBox(msg,ok){modal(`<p style="margin-top:0">${esc(msg)}</p><div class="frm"><button class="btn sec sm" id="mNo" style="flex:1">${t("no")}</button><button class="btn sm" id="mYes" style="flex:1">${t("yes")}</button></div>`);$("mNo").onclick=closeModal;$("mYes").onclick=()=>{closeModal();ok()}}
 
 /* ---------- parent zone ---------- */
 $("parentBtn").onclick=()=>{
   const first=!sett().pin;
-  modal(`<p style="margin-top:0">${first?"Setează un PIN de părinte (4–6 cifre). Va fi același pe toate telefoanele sincronizate.":"PIN-ul de părinte:"}</p><input id="pinIn" type="password" inputmode="numeric" maxlength="6"><div class="frm"><button class="btn sec sm" id="mNo" style="flex:1">Anulează</button><button class="btn sm" id="mYes" style="flex:1">OK</button></div>`);
+  modal(`<p style="margin-top:0">${first?t("pin_set"):t("pin_ask")}</p><input id="pinIn" type="password" inputmode="numeric" maxlength="6"><div class="frm"><button class="btn sec sm" id="mNo" style="flex:1">${t("cancel")}</button><button class="btn sm" id="mYes" style="flex:1">OK</button></div>`);
   setTimeout(()=>$("pinIn")&&$("pinIn").focus(),50);
   $("mNo").onclick=closeModal;
   $("mYes").onclick=()=>{const v=$("pinIn").value.trim();
-    if(first){if(!/^\d{4,6}$/.test(v))return toast("PIN-ul trebuie să aibă 4–6 cifre");patch("settings",{pin:hashPin(v)})}
-    else if(hashPin(v)!==sett().pin)return toast("PIN greșit");
+    if(first){if(!/^\d{4,6}$/.test(v))return toast(t("pin_digits"));patch("settings",{pin:hashPin(v)})}
+    else if(hashPin(v)!==sett().pin)return toast(t("pin_wrong"));
     closeModal();renderParent();show("vParent")};
 };
 $("parentBack").onclick=()=>{renderRewards();show("vRew")};
 function renderParent(){
   const s=sett();
-  if(document.activeElement.tagName!=="INPUT"){$("rateIn").value=s.rate;$("capIn").value=s.cap;$("hintIn").value=s.hint}
+  if(document.activeElement.tagName!=="INPUT"){$("rateIn").value=s.rate;$("capIn").value=s.cap;$("hintIn").value=s.hint;$("hardIn").value=s.hardPct||80}
   const gifts=Object.entries(s.gifts||{}).sort((a,b)=>a[1].cost-b[1].cost);
-  $("giftEdit").innerHTML=gifts.map(([id,g])=>`<div class="line"><div><div class="t">${esc(g.name)}</div><div class="s">${g.cost} ⭐</div></div><button class="btn sec sm" data-d="${esc(id)}">Șterge</button></div>`).join("")||`<p class="note">Catalog gol.</p>`;
+  $("giftEdit").innerHTML=gifts.map(([id,g])=>`<div class="line"><div><div class="t">${esc(gname(id,g))}</div><div class="s">${g.cost} ⭐</div></div><button class="btn sec sm" data-d="${esc(id)}">${t("delete")}</button></div>`).join("")||`<p class="note">${t("empty_cat")}</p>`;
   $("giftEdit").querySelectorAll("button").forEach(b=>b.onclick=()=>{del("settings/gifts/"+b.dataset.d);renderParent()});
   const pend=Object.entries(st().requests||{}).filter(([,r])=>r.status==="pending").sort((a,b)=>a[1].ts-b[1].ts);
-  $("pending").innerHTML=pend.length?pend.map(([id,h])=>`<div class="line"><div><div class="t">${h.kind==="time"?"⏱️":"🎁"} ${esc(h.player)}: ${esc(h.label)}</div><div class="s">${fmtDate(h.ts)} · ${h.cost} ⭐</div></div><div style="display:flex;gap:6px"><button class="btn sec sm" data-r="${esc(id)}">Refuz</button><button class="btn sm" data-a="${esc(id)}">Acordat</button></div></div>`).join(""):`<p class="note" style="margin:0">Nicio cerere în așteptare.</p>`;
+  $("pending").innerHTML=pend.length?pend.map(([id,h])=>`<div class="line"><div><div class="t">${h.kind==="time"?"⏱️":"🎁"} ${esc(h.player)}: ${esc(h.label)}</div><div class="s">${fmtDate(h.ts)} · ${h.cost} ⭐</div></div><div style="display:flex;gap:6px"><button class="btn sec sm" data-r="${esc(id)}">${t("refuse")}</button><button class="btn sm" data-a="${esc(id)}">${t("grant")}</button></div></div>`).join(""):`<p class="note" style="margin:0">${t("no_pending")}</p>`;
   $("pending").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{patch("requests/"+b.dataset.a,{status:"done",doneTs:Date.now()});renderParent()});
-  $("pending").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const r=st().requests[b.dataset.r];inc("players/"+r.player,{points:r.cost});del("requests/"+b.dataset.r);renderParent();toast(`${r.cost} ⭐ returnate lui ${r.player}`)});
+  $("pending").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const r=st().requests[b.dataset.r];inc("players/"+r.player,{points:r.cost});del("requests/"+b.dataset.r);renderParent();toast(t("returned",r.cost,r.player))});
   const names=Object.keys(st().players||{});
   $("adjWho").innerHTML=names.map(n=>`<option value="${esc(n)}" ${n===L.player?"selected":""}>${esc(n)} (${st().players[n].points||0} ⭐)</option>`).join("");
   const P=st().players||{};
-  $("mathReport").innerHTML=Object.entries(P).map(([n,p])=>{const ms=p.math||{};const rows=Object.entries(TOPICS).filter(([k])=>ms[k]&&ms[k].n).map(([k,t])=>{const s=ms[k],pc=Math.round((s.ok||0)*100/s.n);return `<div class="line"><div><div class="t">${t.name}</div><div class="s">Level ${Math.min(4,s.lvl||1)}/4 · ${s.n} răspunsuri</div></div><span class="badge ${pc>=80?"ok":pc<60?"no":""}">${pc}%</span></div>`}).join("");return `<div style="font-weight:800;margin-top:6px">${esc(n)}</div>`+(rows||`<p class="note" style="margin:4px 0">Încă nu a făcut antrenament.</p>`)}).join("")||`<p class="note">Niciun jucător.</p>`;
+  $("mathReport").innerHTML=Object.entries(P).map(([n,p])=>{const ms=p.math||{};const rows=Object.entries(TOPICS).filter(([k])=>ms[k]&&ms[k].n).map(([k,t])=>{const s=ms[k],pc=Math.round((s.ok||0)*100/s.n);return `<div class="line"><div><div class="t">${t.name}</div><div class="s">${s.off?tt("starts_adv"):tt("starts_norm")} · ${tt("answers_n",s.n)}</div></div><span class="badge ${pc>=80?"ok":pc<60?"no":""}">${pc}%</span></div>`}).join("");return `<div style="font-weight:800;margin-top:6px">${esc(n)}</div>`+(rows||`<p class="note" style="margin:4px 0">${t("no_training")}</p>`)}).join("")||`<p class="note">${t("no_player")}</p>`;
   renderSync();
 }
 $("rulesSave").onclick=()=>{const r=parseInt($("rateIn").value),c=parseInt($("capIn").value),h=parseInt($("hintIn").value);
-  if(!(r>0)||!(c>=0)||!(h>=0))return toast("Valori invalide");patch("settings",{rate:r,cap:c,hint:h});toast("Reguli salvate")};
-$("gAdd").onclick=()=>{const n=$("gName").value.trim(),c=parseInt($("gCost").value);if(!n||!(c>0))return toast("Completează numele și punctele");
+  const hp=parseInt($("hardIn").value);if(!(r>0)||!(c>=0)||!(h>=0)||!(hp>=0&&hp<=100))return toast(t("bad_values"));patch("settings",{rate:r,cap:c,hint:h,hardPct:hp});toast(t("rules_saved"))};
+$("gAdd").onclick=()=>{const n=$("gName").value.trim(),c=parseInt($("gCost").value);if(!n||!(c>0))return toast(t("gift_fill"));
   put("settings/gifts/"+rid(),{name:n.slice(0,40),cost:c});$("gName").value="";$("gCost").value="";renderParent()};
 $("adjBtn").onclick=()=>{const n=$("adjWho").value,v=parseInt($("adjIn").value);if(!n||!v)return;
   const p=st().players[n],val=Math.max(-(p.points||0),v);inc("players/"+n,{points:val});$("adjIn").value="";renderParent();refreshTop();toast(`${n}: ${p.points} ⭐`)};
-$("pinSave").onclick=()=>{const v=$("pinNew").value.trim();if(!/^\d{4,6}$/.test(v))return toast("4–6 cifre");patch("settings",{pin:hashPin(v)});$("pinNew").value="";toast("PIN schimbat")};
+$("pinSave").onclick=()=>{const v=$("pinNew").value.trim();if(!/^\d{4,6}$/.test(v))return toast(t("digits46"));patch("settings",{pin:hashPin(v)});$("pinNew").value="";toast(t("pin_changed"))};
 
 function renderSync(){
   const c=L.cfg;
   if(c.db){
-    $("syncCard").innerHTML=`<p class="note" style="margin-top:0">Stare: <b>${syncState==="ok"?"🟢 sincronizat":syncState==="err"?"🔴 fără conexiune (modificările se trimit când revine internetul)":"…"}</b>${L.queue.length?` · ${L.queue.length} modificări în așteptare`:""}</p>
-      <div class="note">Pe alt telefon, deschide acest link de invitație (îl poți trimite pe WhatsApp):</div>
+    $("syncCard").innerHTML=`<p class="note" style="margin-top:0">${t("sync_state")} <b>${syncState==="ok"?t("synced"):syncState==="err"?t("offline"):"…"}</b>${L.queue.length?t("queued",L.queue.length):""}</p>
+      <div class="note">${t("invite_note")}</div>
       <input id="invite" readonly value="${esc(inviteLink())}" style="margin-top:6px;font-size:13px">
-      <div class="frm"><button class="btn sm" id="copyInv">Copiază linkul</button><button class="btn sec sm" id="syncNow">Sincronizează acum</button></div>
-      <button class="btn sec sm" id="disc" style="margin-top:10px">Deconectează acest telefon</button>`;
-    $("copyInv").onclick=async()=>{try{await navigator.clipboard.writeText(inviteLink());toast("Link copiat")}catch(e){$("invite").select();toast("Selectat. Copiază-l manual.")}};
+      <div class="frm"><button class="btn sm" id="copyInv">${t("copy_link")}</button><button class="btn sec sm" id="syncNow">${t("sync_now")}</button></div>
+      <button class="btn sec sm" id="disc" style="margin-top:10px">${t("disconnect")}</button>`;
+    $("copyInv").onclick=async()=>{try{await navigator.clipboard.writeText(inviteLink());toast(t("copied"))}catch(e){$("invite").select();toast(t("copy_manual"))}};
     $("syncNow").onclick=()=>pull().then(renderParent);
-    $("disc").onclick=()=>confirmBox("Deconectezi? Telefonul păstrează o copie locală a datelor, dar nu se mai sincronizează.",()=>{L.cfg={db:null,fam:null};L.queue=[];saveLS();setDot("off");renderParent()});
+    $("disc").onclick=()=>confirmBox(t("disc_q"),()=>{L.cfg={db:null,fam:null};L.queue=[];saveLS();setDot("off");renderParent()});
   }else{
-    $("syncCard").innerHTML=`<p class="note" style="margin-top:0">Pune aici adresa bazei de date Firebase (o creezi o singură dată, vezi ghidul). Apoi apeși „Conectează” și trimiți linkul de invitație pe celelalte telefoane.</p>
-      <label class="f" for="dbIn">Adresa Firebase Realtime Database</label><input id="dbIn" placeholder="https://numele-tau-default-rtdb.europe-west1.firebasedatabase.app" autocomplete="off">
-      <label class="f" for="famIn">Cod de familie (secret, generat automat)</label><input id="famIn" value="${esc(rid()+rid())}" autocomplete="off">
-      <button class="btn sm" id="connBtn" style="margin-top:10px">Conectează</button>`;
+    $("syncCard").innerHTML=`<p class="note" style="margin-top:0">${t("sync_help")}</p>
+      <label class="f" for="dbIn">${t("fb_addr")}</label><input id="dbIn" placeholder="https://numele-tau-default-rtdb.europe-west1.firebasedatabase.app" autocomplete="off">
+      <label class="f" for="famIn">${t("fam_code")}</label><input id="famIn" value="${esc(rid()+rid())}" autocomplete="off">
+      <button class="btn sm" id="connBtn" style="margin-top:10px">${t("connect")}</button>`;
     $("connBtn").onclick=()=>connect($("dbIn").value,$("famIn").value.trim());
   }
 }
@@ -645,7 +663,7 @@ const GEN={
   times(l){
     if(l===1){const a=ri(2,12),b=ri(2,12);return Math.random()<.5?Q(`${a} × ${b} = ?`,a*b):Q(`${a*b} ÷ ${a} = ?`,b)}
     if(l===2){if(Math.random()<.5){const a=ri(13,99),b=ri(3,9);return Q(`${a} × ${b} = ?`,a*b)}const q=ri(12,99),d=ri(3,9);return Q(`${q*d} ÷ ${d} = ?`,q)}
-    if(Math.random()<.5){const a=ri(11,25),b=ri(11,19);return Q(`${a} × ${b} = ?`,a*b)}const q=ri(101,250),d=ri(3,9);return Q(`${q*d} ÷ ${d} = ?`,q);
+    if(Math.random()<.5){const a=ri(11,15),b=ri(11,15);return Q(`${a} × ${b} = ?`,a*b)}const q=ri(13,40),d=ri(6,12);return Q(`${q*d} ÷ ${d} = ?`,q);
   },
   place(l){
     const r=Math.random();
@@ -664,9 +682,9 @@ const GEN={
     const s=ri(3,12),b=ri(s+3,s+20);return Q(`Count back ${b} from ${s}. What number do you reach?`,s-b);
   },
   written(l){
-    if(l===1){const a=ri(101,999),b=ri(3,9);return Q(`${a} × ${b} = ?`,a*b)}
-    if(l===2){if(Math.random()<.5){const a=ri(1001,9999),b=ri(3,9);return Q(`${fmt(a)} × ${b} = ?`,a*b)}const a=ri(21,99),b=ri(12,99);return Q(`${a} × ${b} = ?`,a*b)}
-    if(Math.random()<.55){const a=ri(1001,4999),b=ri(12,49);return Q(`${fmt(a)} × ${b} = ?`,a*b)}const q=ri(201,1999),d=ri(3,9);return Q(`${fmt(q*d)} ÷ ${d} = ?`,q);
+    if(l===1){const a=ri(12,99),b=ri(2,9);return Q(`${a} × ${b} = ?`,a*b)}
+    if(l===2){if(Math.random()<.5){const a=ri(101,999),b=ri(3,9);return Q(`${a} × ${b} = ?`,a*b)}const a=ri(12,40),b=ri(11,20);return Q(`${a} × ${b} = ?`,a*b)}
+    const r=Math.random();if(r<.35){const a=ri(1001,4999),b=ri(3,9);return Q(`${fmt(a)} × ${b} = ?`,a*b)}if(r<.7){const a=ri(101,499),b=ri(12,25);return Q(`${a} × ${b} = ?`,a*b)}const q=ri(101,999),d=ri(3,9);return Q(`${fmt(q*d)} ÷ ${d} = ?`,q);
   },
   fractions(l){
     const r=Math.random();
@@ -702,7 +720,7 @@ const GEN={
     if(r<.3){const x=ri(1001,9999);return Q(`${fmt(x)} ÷ 1000 = ?`,dec(x/1000))}
     if(r<.6){const a=ri(1,9),opts=shuffle([`0.${a}`,`0.${a-1>=0?a-1:0}${ri(5,9)}`,`0.${a}0${ri(1,9)}`]);const best=opts.reduce((m,x)=>+x>+m?x:m);return QC(`Which is the largest?`,best,[...new Set(opts)])}
     if(r<.8){const x=ri(1001,9999)/1000;return Q(`Round ${dec(x)} to one decimal place.`,dec(Math.round(x*10)/10))}
-    const p=pk([15,35,45,5]),m=ri(2,20)*20;return Q(`What is ${p}% of ${m}?`,dec(m*p/100));
+    const p=pk([5,20,30,40]),m=ri(2,20)*20;return Q(`What is ${p}% of ${m}?`,dec(m*p/100));
   },
   factors(l){
     const r=Math.random();
@@ -798,7 +816,7 @@ const GEN4={
     if(r<.8){const n=ri(2,12),m=ri(3,9);return Q(`${m}n = ${m*n}. What is n?`,n)}
     const p=pk([40,60,80,120,200]),up=pk([10,25,50]);return Q(`A bike cost £${p}. The price went up by ${up}%. What is the new price, in £?`,dec(p*(100+up)/100))}
 };
-const MAX_LVL=4, STREAK_UP=5;
+const MAX_LVL=4, PHASES=["ph_easy","ph_med","ph_hard"];
 function makeQ(topic,lvl){const q=lvl>=4?GEN4[topic]():GEN[topic](lvl);q.topic=topic;q.lvl=lvl;if(q.type==="frac"){const[n,d]=q.ans.split("/").map(Number),g=gcd(n,d);q.ans=`${n/g}/${d/g}`}return q}
 function parseFrac(s){s=s.trim();let m=s.match(/^(-?\d+)\/(\d+)$/);if(m&&+m[2])return[+m[1],+m[2]];m=s.match(/^-?\d+$/);if(m)return[+s,1];return null}
 function checkAns(q,input){
@@ -808,9 +826,13 @@ function checkAns(q,input){
 }
 function mathStats(){const p=me();return (p&&p.math)||{}}
 function topicLvl(t){return Math.min(MAX_LVL,(mathStats()[t]||{}).lvl||1)}
-function topicRun(t){return (mathStats()[t]||{}).run||0}
-const LVL_PTS={1:2,2:3,3:4,4:5};
-const SECS={times:8,place:15,written:30,fractions:18,decimals:15,factors:12,measures:18,problems:40}; // time allowance per question (timed mode)
+function topicOff(t){return (mathStats()[t]||{}).off||0}   // 1 = this player starts the topic one level higher
+function hardPct(){return sett().hardPct||80}
+function phaseCut(N){return [Math.ceil(N*.2),Math.ceil(N*.6)]}
+function phaseAt(z,i){const [a,b]=phaseCut(z.N);return i<a?0:i<b?1:(z.hardOk?2:1)}
+function lvlFor(t,p){return Math.min(MAX_LVL,1+p+topicOff(t))}
+const LVL_PTS={1:10,2:15,3:25,4:30};
+const SECS={times:8,place:15,written:35,fractions:18,decimals:15,factors:12,measures:18,problems:40}; // time allowance per question (timed mode)
 
 /* ---------- explanations + mental-maths tips for wrong answers ---------- */
 function explain(q){
@@ -937,16 +959,19 @@ function startQuiz(topic){
   for(let i=mist.length-1;i>=0&&reviews.length<Math.min(3,Math.floor(N/4));i--){const m=mist[i];if(topic==="mixed"||m.topic===topic)reviews.push(Object.assign({},m,{review:true}))}
   const plan=[];for(let i=0;i<N;i++)plan.push(topic==="mixed"?pk(keys):topic);
   const limit=timed?plan.reduce((s,t)=>s+SECS[t],0):0;
-  QZ={topic,N,timed,plan,reviews,i:0,q:null,input:"",locked:false,results:[],start:Date.now(),limit,ups:[]};
+  QZ={topic,N,timed,plan,reviews,i:0,q:null,input:"",locked:false,results:[],start:Date.now(),limit,ups:[],hardOk:false,gate:null};
   nextQuestion();show("vQuiz");
   clearInterval(qzTimer);if(timed)qzTimer=setInterval(tick,250);
   $("qzTimer").classList.toggle("hide",!timed);tick();
 }
 function nextQuestion(){
   const z=QZ;if(z.i>=z.N)return finishQuiz();
-  z.q=z.reviews.length&&z.i%3===0?z.reviews.shift():null; // mix review questions in early
-  if(z.q&&z.q.lvl>topicLvl(z.q.topic))z.q=null;
-  if(!z.q){const t=z.plan[z.i];z.q=makeQ(t,topicLvl(t))}
+  const [,b]=phaseCut(z.N);
+  if(z.i===b&&z.gate===null){const first=z.results.slice(0,b),okN=first.filter(r=>r.ok).length;z.hardOk=okN*100>=hardPct()*b;z.gate=z.hardOk;if(z.hardOk)toast(t("hard_unlocked"),1600)}
+  const p=phaseAt(z,z.i);z.phase=p;
+  z.q=null;
+  if(p===1&&z.reviews.length&&z.i%2===0){const r=z.reviews[0];if(r.lvl<=lvlFor(r.topic,p))z.q=z.reviews.shift()}  // earlier mistakes come back in the medium part
+  if(!z.q){const t=z.plan[z.i];z.q=makeQ(t,lvlFor(t,p))}
   z.input="";z.locked=false;renderQuiz();
 }
 function tick(){
@@ -960,8 +985,8 @@ function renderQuiz(){
   const z=QZ,q=z.q;
   $("qzHead").textContent=`${z.topic==="mixed"?"🎲 Mixed":TOPICS[z.topic].name} · ${z.i+1}/${z.N}`;
   $("qzBar").style.width=(z.i/z.N*100)+"%";
-  const run=topicRun(q.topic);
-  $("qzTag").innerHTML=`${esc(TOPICS[q.topic].name)} · <b style="color:var(--yellow)">Level ${q.lvl}</b>${q.review?" · 🔁 recapitulare":""}${q.lvl<MAX_LVL?` · <span title="la rând">${"●".repeat(run)}${"○".repeat(Math.max(0,STREAK_UP-run))}</span>`:""}`;
+  const [,cut]=phaseCut(z.N);
+  $("qzTag").innerHTML=`${esc(TOPICS[q.topic].name)} · <b>${t(PHASES[z.phase])}</b>${q.review?t("review"):""}${z.gate===false?` · <span style="color:var(--mut)">${t("hard_locked")}</span>`:""}`;
   $("qzText").textContent=q.text;$("qzHint").textContent=q.hint||"";
   $("qzMark").className="qmark";$("qzMark").innerHTML="";
   if(q.type==="mcq"){
@@ -981,7 +1006,7 @@ function renderPad(q){
 }
 function quizKey(k){
   const z=QZ;if(!z||z.locked||z.q.type==="mcq")return;
-  if(k==="OK"){if(!z.input)return toast("Scrie un răspuns");return answerQuiz()}
+  if(k==="OK"){if(!z.input)return toast(t("type_answer"));return answerQuiz()}
   if(k==="⌫")z.input=z.input.slice(0,-1);
   else if(k==="−")z.input=z.input.startsWith("-")?z.input.slice(1):"-"+z.input;
   else if(z.input.length<12){if((k==="."||k==="/")&&/[./]/.test(z.input))return;if(k==="/"&&z.q.type!=="frac")return;if(k==="."&&z.q.type==="frac")return;z.input+=k}
@@ -991,9 +1016,7 @@ function answerQuiz(){
   const z=QZ,q=z.q,res=checkAns(q,z.input),ok=res===true;
   z.locked=true;z.results.push({q,ok,why:res,given:z.input});
   // streak & level per topic
-  const t=q.topic,cur=topicLvl(t);let run=ok?topicRun(t)+1:0,lvl=cur;
-  if(ok&&run>=STREAK_UP&&cur<MAX_LVL){lvl=cur+1;run=0;z.ups.push(`${TOPICS[t].name} → Level ${lvl}`)}
-  patch(`players/${L.player}/math/${t}`,{run,lvl});
+  const t=q.topic;q.phase=z.phase;
   inc(`players/${L.player}/math/${t}`,{ok:ok?1:0,n:1});
   // mistakes to review later
   const mist=dev().mistakes=dev().mistakes||[],same=m=>m.text===q.text;
@@ -1002,8 +1025,7 @@ function answerQuiz(){
   // feedback overlay
   const mk=$("qzMark");
   if(ok){mk.className="qmark show good";mk.innerHTML="✓"}
-  else{mk.className="qmark show bad";mk.innerHTML=`✕<small>${res==="notsimplest"?"nu e în forma cea mai simplă · ":""}${esc(q.ans)}</small>`;try{navigator.vibrate&&navigator.vibrate([80,40,80])}catch(e){}}
-  if(lvl>cur)toast(`⬆️ Level ${lvl}! ${TOPICS[t].name}`,1600);
+  else{mk.className="qmark show bad";mk.innerHTML=`✕<small>${res==="notsimplest"?tt("not_simplest"):""}${esc(q.ans)}</small>`;try{navigator.vibrate&&navigator.vibrate([80,40,80])}catch(e){}}
   clearTimeout(qzNextT);
   qzNextT=setTimeout(()=>{if(QZ!==z)return;z.i++;nextQuestion()},ok?650:1400);
 }
@@ -1011,43 +1033,55 @@ function finishQuiz(){
   const z=QZ;if(!z)return;clearInterval(qzTimer);clearTimeout(qzNextT);QZ=null;
   const okN=z.results.filter(r=>r.ok).length,done=z.results.length,secs=Math.round((Date.now()-z.start)/1000);
   let pts=z.results.reduce((s,r)=>s+(r.ok?LVL_PTS[r.q.lvl]:0),0),bonus=0;
-  if(done===z.N&&okN===z.N)bonus+=5;
-  if(z.timed&&!z.timeUp&&okN>=Math.ceil(z.N*.7))bonus+=Math.floor(Math.max(0,z.limit-secs)/10);
+  if(done===z.N&&okN===z.N)bonus+=25;
+  if(z.timed&&!z.timeUp&&okN>=Math.ceil(z.N*.7))bonus+=Math.floor(Math.max(0,z.limit-secs)/10)*5;
   const total=pts+bonus,given=total?award(total):0;
+  // the game adapts to the player: a very good hard part moves the topic's start one level up, a missed unlock moves it back
+  const [,cut]=phaseCut(z.N),topics=[...new Set(z.results.map(r=>r.q.topic))];
+  if(z.gate===true)z.ups.push(t("ups_unlocked"));
+  if(z.gate===false)z.ups.push(t("ups_locked",hardPct(),cut));
+  for(const t of topics){const h=z.results.filter(r=>r.q.topic===t&&r.q.phase===2),hOk=h.filter(r=>r.ok).length,off=topicOff(t);
+    if(off===0&&h.length>=3&&hOk*10>=h.length*9){patch(`players/${L.player}/math/${t}`,{off:1});z.ups.push(tt("ups_up",TOPICS[t].name))}
+    else if(off===1&&z.gate===false){patch(`players/${L.player}/math/${t}`,{off:0});z.ups.push(tt("ups_down",TOPICS[t].name))}}
   if(z.timed){const key=`${z.topic}_${z.N}`,b=(me().mathBest||{})[key];if(okN>0&&(!b||okN>b.ok||(okN===b.ok&&secs<b.secs)))patch(`players/${L.player}/mathBest`,{[key]:{ok:okN,secs,ts:Date.now()}})}
   const wrong=z.results.filter(r=>!r.ok);
-  $("qzDone").innerHTML=`<div class="result">${z.timeUp?`<div style="color:var(--red);font-weight:800">⏰ Timpul a expirat!</div>`:""}<div style="font-size:20px;font-weight:800">${okN}/${z.N} corecte</div>${z.timed?`<div class="note">în ${Math.floor(secs/60)}:${String(secs%60).padStart(2,"0")}${done<z.N?` · ${z.N-done} fără răspuns`:""}</div>`:""}${given<total?`<div class="big">+${total} puncte</div>`:`<div class="big" style="color:var(--yellow)">+${given} ⭐</div>`}<div class="note">${pts} pentru răspunsuri${bonus?` + ${bonus} bonus`:""}</div>${given<total?`<div class="capbox">⭐ +${given} pentru recompense<br><span>Ai atins limita de azi (${sett().cap} ⭐ pentru timp de ecran și cadouri). Punctele intră în continuare în clasament.</span></div>`:""}${z.ups.length?`<div style="margin-top:8px;font-weight:700">⬆️ ${z.ups.map(esc).join("<br>⬆️ ")}</div>`:""}</div>`+
-    (wrong.length?`<h2>De recapitulat (revin data viitoare)</h2><button class="btn sec sm" id="exAll" style="margin-bottom:8px">💡 Arată toate explicațiile</button><div class="card">${wrong.map((r,i)=>{const x=explain(r.q);return `<div class="wq"><div class="t">${esc(r.q.text)}</div><div class="s">Răspunsul tău: <span style="color:#f08a8a">${esc(r.given)}</span> · Corect: <b style="color:var(--green)">${esc(r.q.ans)}</b></div><button class="exbtn" data-i="${i}">💡 Explicație</button><div class="ex hide" id="ex${i}"><ol>${x.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><div class="tip">🧠 <b>Truc pentru calcul mental:</b> ${esc(x.tip)}</div></div></div>`}).join("")}</div>`:"")+
-    `<button class="btn" id="qzAgain">Încă o sesiune</button><button class="btn sec" id="qzMenu">Meniu Mate</button>`;
-  document.querySelectorAll("#qzDone .exbtn").forEach(b=>b.onclick=()=>{const d=$("ex"+b.dataset.i);d.classList.toggle("hide");b.textContent=d.classList.contains("hide")?"💡 Explicație":"Ascunde explicația"});
-  if($("exAll"))$("exAll").onclick=()=>document.querySelectorAll("#qzDone .ex").forEach((d,i)=>{d.classList.remove("hide");const b=document.querySelector(`#qzDone .exbtn[data-i="${i}"]`);if(b)b.textContent="Ascunde explicația"});
+  $("qzDone").innerHTML=`<div class="result">${z.timeUp?`<div style="color:var(--red);font-weight:800">${t("time_up")}</div>`:""}<div style="font-size:20px;font-weight:800">${t("n_correct",okN,z.N)}</div>${z.timed?`<div class="note">${t("in_time",Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0"))}${done<z.N?t("unanswered",z.N-done):""}</div>`:""}${given<total?`<div class="big">${t("points_n",total)}</div>`:`<div class="big" style="color:var(--yellow)">+${given} ⭐</div>`}<div class="note">${t("pts_answers",pts)}${bonus?t("pts_bonus",bonus):""}</div>${given<total?`<div class="capbox">${t("cap_box",given,sett().cap)}</div>`:""}${z.ups.length?`<div style="margin-top:8px;font-weight:700">${z.ups.map(esc).join("<br>")}</div>`:""}</div>`+
+    (wrong.length?`<h2>${t("review_h")}</h2><button class="btn sec sm" id="exAll" style="margin-bottom:8px">${t("show_all_ex")}</button><div class="card">${wrong.map((r,i)=>{const x=explain(r.q);return `<div class="wq"><div class="t">${esc(r.q.text)}</div><div class="s">${t("your_ans")} <span style="color:#f08a8a">${esc(r.given)}</span> · ${t("correct")} <b style="color:var(--green)">${esc(r.q.ans)}</b></div><button class="exbtn" data-i="${i}">${t("explain")}</button><div class="ex hide" id="ex${i}"><ol>${x.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><div class="tip">🧠 <b>${t("mental_tip")}</b> ${esc(x.tip)}</div></div></div>`}).join("")}</div>`:"")+
+    `<button class="btn" id="qzAgain">${t("again")}</button><button class="btn sec" id="qzMenu">${t("math_menu")}</button>`;
+  document.querySelectorAll("#qzDone .exbtn").forEach(b=>b.onclick=()=>{const d=$("ex"+b.dataset.i);d.classList.toggle("hide");b.textContent=d.classList.contains("hide")?t("explain"):t("hide_ex")});
+  if($("exAll"))$("exAll").onclick=()=>document.querySelectorAll("#qzDone .ex").forEach((d,i)=>{d.classList.remove("hide");const b=document.querySelector(`#qzDone .exbtn[data-i="${i}"]`);if(b)b.textContent=t("hide_ex")});
   $("qzAgain").onclick=()=>startQuiz(z.topic);$("qzMenu").onclick=()=>{renderMath();show("vMath")};
   show("vQuizDone");refreshTop();
 }
 function renderMath(){
   const p=me();if(!p)return;
   L.qMode=L.qMode||"train";L.qN=L.qN||10;
-  $("qMode").innerHTML=[["timed","⏱ Contra cronometru","timp limitat, bonus pe viteză"],["train","🧘 Antrenament","fără timp"]].map(([k,a,b])=>`<button class="chip ${L.qMode===k?"on":""}" data-m="${k}">${a}<small>${b}</small></button>`).join("");
+  $("qMode").innerHTML=[["timed",t("timed"),t("timed_s")],["train",t("train"),t("train_s")]].map(([k,a,b])=>`<button class="chip ${L.qMode===k?"on":""}" data-m="${k}">${a}<small>${b}</small></button>`).join("");
   $("qMode").querySelectorAll("button").forEach(b=>b.onclick=()=>{L.qMode=b.dataset.m;saveLS();renderMath()});
   $("qN").innerHTML=[10,20,30,50].map(n=>`<button class="chip ${L.qN===n?"on":""}" data-n="${n}">${n}</button>`).join("");
   $("qN").querySelectorAll("button").forEach(b=>b.onclick=()=>{L.qN=+b.dataset.n;saveLS();renderMath()});
   const ms=mathStats(),best=p.mathBest||{},mist=(dev().mistakes||[]).length;
-  const bestTxt=k=>{const b=best[`${k}_${L.qN}`];return L.qMode==="timed"&&b?` · record ${b.ok}/${L.qN} în ${Math.floor(b.secs/60)}:${String(b.secs%60).padStart(2,"0")}`:""};
-  $("topicList").innerHTML=Object.entries(TOPICS).map(([k,t])=>{const s=ms[k]||{},lv=Math.min(MAX_LVL,s.lvl||1);return `<button class="topic" data-t="${k}"><span><b>${t.name}</b><small>${t.ro}${s.n?` · ${Math.round((s.ok||0)*100/s.n)}% corect`:""}${bestTxt(k)}</small></span><span class="lv">${"★".repeat(lv)}${"☆".repeat(MAX_LVL-lv)}</span></button>`}).join("")+
-    `<button class="topic" data-t="mixed"><span><b>🎲 Mixed</b><small>câte puțin din toate${mist?` · ${mist} greșeli de recapitulat`:""}${bestTxt("mixed")}</small></span><span class="lv">→</span></button>`;
+  const bestTxt=k=>{const b=best[`${k}_${L.qN}`];return L.qMode==="timed"&&b?t("best_rec",b.ok,L.qN,Math.floor(b.secs/60)+":"+String(b.secs%60).padStart(2,"0")):""};
+  $("topicList").innerHTML=Object.entries(TOPICS).map(([k,t])=>{const s=ms[k]||{};return `<button class="topic" data-t="${k}"><span><b>${t.name}</b><small>${tt("td_"+k)}${s.n?tt("pct_ok",Math.round((s.ok||0)*100/s.n)):""}${bestTxt(k)}</small></span><span class="lv">${s.off?"⭐":""}</span></button>`}).join("")+
+    `<button class="topic" data-t="mixed"><span><b>🎲 Mixed</b><small>${t("mixed_s")}${mist?t("to_review",mist):""}${bestTxt("mixed")}</small></span><span class="lv">→</span></button>`;
   $("topicList").querySelectorAll("button").forEach(b=>b.onclick=()=>startQuiz(b.dataset.t));
-  const cap=sett().cap,de=dayEarned();$("mathCap").textContent=de>=cap?`Limita de azi (${cap} ⭐ pentru recompense) e atinsă. Punctele pentru clasament se adună în continuare.`:`Azi: ${de} / ${cap} ⭐ câștigate.`;
+  const cap=sett().cap,de=dayEarned();$("mathCap").textContent=de>=cap?t("math_cap_hit",cap):t("math_cap",de,cap);
 }
-$("qzQuit").onclick=()=>{const z=QZ;if(!z)return;confirmBox("Ieși din sesiune? Nu primești puncte pentru ea (nivelurile câștigate rămân).",()=>{clearInterval(qzTimer);clearTimeout(qzNextT);QZ=null;renderMath();show("vMath")})};
+$("qzQuit").onclick=()=>{const z=QZ;if(!z)return;confirmBox(t("quit_quiz"),()=>{clearInterval(qzTimer);clearTimeout(qzNextT);QZ=null;renderMath();show("vMath")})};
 
 /* ---------- boot ---------- */
+function migrateSettings(){const s=st().settings||{};if(s.v>=2)return;const p={v:2};
+  if(!s.rate||s.rate===10)p.rate=50;if(!s.cap||s.cap===200)p.cap=1500;if(s.hint==null||s.hint===15)p.hint=40;
+  const g=s.gifts;if(g&&g.g1&&g.g1.cost===500&&g.g2&&g.g2.cost===3000&&g.g3&&g.g3.cost===8000)p.gifts={g1:{name:g.g1.name,cost:1500},g2:{name:g.g2.name,cost:7500},g3:{name:g.g3.name,cost:20000}};
+  patch("settings",p)}
 (async function boot(){
   // join from invite link ?db=...&fam=...
   const q=new URLSearchParams(location.search);
   if(q.get("db")&&q.get("fam")){const db=q.get("db"),fam=q.get("fam");history.replaceState(null,"",location.pathname);connect(db,fam)}
   try{
     const r=await fetch("words.json");if(!r.ok)throw new Error(r.status);WORDS=await r.json();
-  }catch(e){$("vLoading").innerHTML=`<p class="note" style="text-align:center;margin-top:40px">Nu am putut încărca dicționarele (${esc(e.message)}). Deschide aplicația o dată cu internet.</p>`;return}
+  }catch(e){$("vLoading").innerHTML=`<p class="note" style="text-align:center;margin-top:40px">${esc(t("load_fail",e.message))}</p>`;return}
+  migrateSettings();
   if(L.cfg.db)pull();
   for(const k in L.dev){const g=L.dev[k].game;if(g&&g.kind==="eq")L.dev[k].game=null}
   if(!L.player||!me()){renderWho();show("vWho")}else goHome();
